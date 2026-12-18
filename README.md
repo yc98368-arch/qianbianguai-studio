@@ -16,6 +16,9 @@ SOMA 腦科學桌遊的官方網站，單頁純 HTML／CSS／JavaScript，不需
 ## 常改的地方
 
 - **角色列**：`index.html` 最下面 `<script>` 裡的 `C` 陣列，每列是 `[圖檔名, 名稱, 類別, 一句說明]`。新增角色時把圖放進 `img/`，再加一列。
+- **成員**：最下面 `<script>` 的 `T` 陣列。換照片時把照片放進 `img/team/`（建議 4:5 直式、寬 600px 內的 .webp 或 .jpg），再把該成員的 `photo` 改成 `team/檔名`。目前除了楊承鑫，其他人暫用工作室頭像 `studio.webp`。
+- **做過的事**：`W` 陣列，每列是 `[大數字, 單位, 標題, 說明]`。
+- **試玩區**：`P` 陣列是可以出的牌，`phaseOf` 決定低迷、平穩、亢奮的出牌上限。
 - **配色**：`<style>` 開頭的 `:root`，`--blue` 千變怪藍、`--navy` 墨色、`--yel` 黃色。
 - **深色模式**：用 `light-dark()` 和 `prefers-color-scheme` 自動切換。
 - **字型**：Google Fonts 的 Noto Sans TC 與 Anton。
