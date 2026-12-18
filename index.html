@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>千變怪工作室官網</title>
-<meta name="claude:search" content="千變怪工作室（Qianbianguai Studio）的中英雙語官方網站，介紹腦科學派對卡牌遊戲 SOMA、三種產品版本、可篩選的角色卡牌、可以親手操作的興奮指數試玩、活動紀錄、作品與成員介紹，可切換中文與英文。黑白大字、滿版大圖的運動品牌風格版面，成員區像研究室的成員頁，有照片、經歷與負責內容。">
+<meta name="claude:search" content="千變怪工作室（Qianbianguai Studio）的中英雙語官方網站，介紹腦科學派對卡牌遊戲 SOMA、研發中的智慧主機、可篩選的角色卡牌、可以親手操作的興奮指數試玩、活動紀錄、作品與成員介紹，可切換中文與英文。黑白大字、滿版大圖的運動品牌風格版面，成員區像研究室的成員頁，有照片、經歷與負責內容。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -128,6 +128,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .board.shake{animation:shake .45s}
 .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px}
 .panel{background:var(--soft);padding:clamp(24px,4vw,56px)}
+.badge2{display:inline-block;background:var(--yel);color:#111;border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px;margin-bottom:12px}
 .panel h3{font-size:clamp(28px,3.4vw,44px);line-height:1.1;margin:0 0 16px;font-weight:900}
 .list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .list li{border-top:1px solid var(--line);padding-top:12px}
@@ -248,8 +249,8 @@ nav .right{display:flex;gap:8px;align-items:center}
   <div class="feat">
     <a class="tile t1" href="#cards"><div class="art"><img src="img/serotonin.webp" alt=""></div>
       <div class="cap"><small>SOMA Classic</small><h3 data-en="118 cards,<br>ready to play">118 張牌，<br>打開就能玩</h3><span class="btn w" data-en="Meet the characters">認識角色</span></div></a>
-    <a class="tile t2" href="#science"><div class="art"><img src="img/ultra.webp" alt="SOMA Ultra"></div>
-      <div class="cap"><small>SOMA Smart・SOMA Ultra</small><h3 data-en="NFC smart console:<br>auto scoring, live soundtrack">NFC 感應主機，<br>自動算指數、配情境音樂</h3><span class="btn w" data-en="See the console">看主機</span></div></a>
+    <a class="tile t2" href="#science"><div class="art"><img src="img/console-teaser.webp" alt=""></div>
+      <div class="cap"><small data-en="In development">研發中</small><h3 data-en="Smart console<br>coming soon">智慧主機<br>即將登場</h3><span class="btn w" data-en="Learn more">了解更多</span></div></a>
   </div>
 </section>
 
@@ -288,11 +289,11 @@ nav .right{display:flex;gap:8px;align-items:center}
         <li data-en="<b>Alzheimer's disease: you can't look at new cards</b>Old cards still work, but newly drawn ones stay face down, just as new memories are hard to form."><b>阿茲海默症：新抽的牌不能看</b>舊牌還能用，新牌只能蓋著，就像新記憶難以形成。</li>
         <li data-en="<b>Same context: same instrument, discard one more</b>Context-dependent memory: you recall things more easily in the setting where you learned them."><b>順情境：同樣的樂器，多棄一張</b>情境依賴記憶，回到學習時的情境比較容易想起來。</li>
       </ul></div>
-    <div class="panel"><h3 data-en="Smart consoles<br>Smart and Ultra">智慧主機<br>Smart 與 Ultra</h3><p data-en="Place a card on the NFC reader and the console tracks the arousal meter for you, switching instruments and tempo with the context card.">把卡牌放上 NFC 感應區，主機自動計算興奮指數，並依情境牌切換樂器與節奏。</p>
+    <div class="panel"><span class="badge2" data-en="In development">研發中</span><h3 data-en="Smart console">智慧主機</h3><p data-en="We are developing a smart console to go with the cards, so the table can focus on the game instead of the bookkeeping.">我們正在研發搭配卡牌使用的智慧主機，讓大家把注意力放在牌局本身，而不是計算。</p>
       <ul class="list">
-        <li data-en="<b>Four physical buttons</b>Rest, end turn, +1 and −1."><b>四顆實體按鈕</b>休息、結束回合、+1、−1。</li>
-        <li data-en="<b>Context music</b>The instrument follows the top card in the context pile, and the music cuts out when someone burns out."><b>情境音樂</b>樂器跟著情境區最上面那張牌切換，燒毀時音樂中斷。</li>
-        <li data-en="<b>Original enclosure</b>A 3D-printed case with speaker holes cut into the studio's brain folds."><b>原創外殼</b>3D 列印外殼，喇叭孔開在千變怪的腦紋裡。</li>
+        <li data-en="<b>Automatic scoring</b>Keeps track of the game so players don't have to."><b>自動計分</b>幫大家記住牌局狀態，不用自己算。</li>
+        <li data-en="<b>Music that follows the game</b>The soundtrack changes as the game unfolds."><b>跟著牌局變化的音樂</b>配樂會隨牌局進行而改變。</li>
+        <li data-en="<b>More details at launch</b>Specs and release plans will be announced when it's ready."><b>正式發表時公開更多細節</b>規格與上市時程確定後公布。</li>
       </ul></div>
   </div>
 </section>
@@ -334,7 +335,7 @@ nav .right{display:flex;gap:8px;align-items:center}
 
 <footer><div class="wrap">
   <div class="cols">
-    <div><h4 data-en="Products">產品</h4><a href="#products">SOMA Classic</a><a href="#products">SOMA Smart</a><a href="#products">SOMA Ultra</a></div>
+    <div><h4 data-en="Products">產品</h4><a href="#products">SOMA Classic</a><a href="#science" data-en="Smart console (in development)">智慧主機（研發中）</a></div>
     <div><h4 data-en="Explore">探索</h4><a href="#cards" data-en="Characters">角色</a><a href="#play" data-en="Try it">試玩</a><a href="#science" data-en="Science">腦科學</a></div>
     <div><h4 data-en="Qianbianguai Studio">關於千變怪</h4><a href="#about" data-en="About us">關於我們</a><a href="#events" data-en="Event records">活動紀錄</a><a href="#team" data-en="Team">成員</a></div>
     <div><h4 data-en="Social">社群</h4><a href="https://www.instagram.com/qianbrain.office/">Instagram @qianbrain.office</a><p>Threads @qianbrain.office</p></div>
