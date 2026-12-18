@@ -199,12 +199,11 @@ footer .bot{border-top:1px solid #2a2a2a;padding-block:18px;color:#9e9ea0;displa
 .head h1 .zh{font-family:"Noto Sans TC",sans-serif}
 .hot{background:linear-gradient(90deg,#e5402b,#ff8a00,#FFE36E,#ff8a00,#e5402b);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:heat 3.5s linear infinite}
 @keyframes heat{to{background-position:300% 0}}
-.marq{background:#111;color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;border-block:1px solid #222}
-.marq .tr{display:inline-flex;gap:0;animation:marq 40s linear infinite}
+.marq{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;padding:12px 0}
+.marq .tr{display:inline-flex;align-items:center;animation:marq 45s linear infinite}
 .marq:hover .tr{animation-play-state:paused}
-.marq span{font-family:Anton,"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(22px,3vw,36px);padding-inline:18px;line-height:1.2}
-.marq span:nth-child(3n+2){color:var(--yel)}.marq span:nth-child(3n){-webkit-text-stroke:1.2px #fff;color:transparent}
-.marq i{font-style:normal;color:var(--blue);font-size:clamp(22px,3vw,36px)}
+.marq span{font-weight:700;font-size:clamp(15px,1.6vw,18px);padding-inline:22px;letter-spacing:.02em}
+.marq i{font-style:normal;width:6px;height:6px;border-radius:50%;background:var(--blue);display:inline-block}
 @keyframes marq{to{transform:translateX(-50%)}}
 .prog{position:absolute;left:0;bottom:-3px;height:3px;width:100%;background:linear-gradient(90deg,var(--blue),var(--yel),#e5402b);transform-origin:0 50%;transform:scaleX(0)}
 .tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;transform-style:preserve-3d;position:relative}
@@ -519,7 +518,7 @@ const drawLab=()=>{
 const fine=matchMedia('(pointer:fine)').matches;
 /* 跑馬燈 */
 const MQ=[["多巴胺","Dopamine"],["別讓大腦燒毀","Don't let your brain burn out"],["麩胺酸","Glutamate"],["GABA","GABA"],["皮質醇","Cortisol"],["千變怪工作室","Qianbianguai Studio"],["血清素","Serotonin"],["興奮指數","Arousal meter"],["SOMA","SOMA"]];
-function drawMarq(){const one=MQ.map(m=>`<span>${t(m[0],m[1])}</span><i>✦</i>`).join('');$('marq').innerHTML=one+one}
+function drawMarq(){const one=MQ.map(m=>`<span>${t(m[0],m[1])}</span><i></i>`).join('');$('marq').innerHTML=one+one}
 /* 主視覺神經網路 */
 (()=>{
   const cv=$('net'),cx=cv.getContext('2d');let W=0,H=0,N=[],E=[],run=false,mx=-999,my=-999,raf=0,last=0;
