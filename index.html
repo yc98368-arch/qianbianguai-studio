@@ -148,12 +148,11 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .ev:hover{transform:translateY(-4px);background:var(--soft2)}
 .ev .y{font-family:Anton,"Noto Sans TC",sans-serif;font-size:clamp(48px,5vw,64px);line-height:1}
 .ev .y small{font-family:"Noto Sans TC",sans-serif;font-size:16px;font-weight:700;margin-inline-start:6px}
-.ev h4{margin:10px 0 0;font-size:19px;line-height:1.3}
+.ev h4{margin:0;font-size:clamp(20px,2vw,24px);line-height:1.3}
 .ev p{margin:0;color:var(--mute);font-size:15px}
 .ev:last-child{background:var(--yel);color:#111}.ev:last-child p{color:#3a3a3a}
 /* lab members */
 .lab{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
-#duties{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}#duties .chip{flex:none}
 .mem{background:var(--soft);display:flex;flex-direction:column;transition:opacity .3s,transform .3s}
 .mem.dim{opacity:.3}
 .mem.hit{transform:translateY(-6px)}
@@ -321,7 +320,6 @@ nav .right{display:flex;gap:8px;align-items:center}
 
 <section class="wrap" id="team">
   <div class="rowhead"><h2 data-en="Team">成員</h2></div>
-  <div class="chips" id="duties"></div>
   <div class="lab" id="lab"></div>
   <p class="note" data-en="Members without a photo yet are shown with the studio avatar.">尚未提供照片的成員暫以工作室頭像代替。</p>
 </section>
@@ -431,44 +429,42 @@ const W=[
 ["50","份問卷","surveys","SOMA 腦科學科普派對卡牌遊戲","SOMA brain science party card game","開發腦科學派對卡牌遊戲，並發放學生問卷回收意見。","We built a brain science party card game and collected feedback from students."],
 ["2","次試玩","playtests","Engram 第四版","Engram, version 4","與清大生科系焦傳金教授一起試玩。","Playtested with Prof. Chuan-Chin Chiao of NTHU Life Science."],
 ["20","人參與","players","《腦神經風暴》網頁版","Brain Storm, web edition","開發桌遊遊玩時需要的配套網頁，舉辦 5 次試玩，約 20 人參與。","A companion web app for a brain science board game, tested in 5 sessions with about 20 players."]];
-const drawWorks=()=>{$('tl').innerHTML=W.map(w=>`<div class="ev"><span class="y">${w[0]}<small>${t(w[1],w[2])}</small></span><h4>${t(w[3],w[4])}</h4><p>${t(w[5],w[6])}</p></div>`).join('')};
+const drawWorks=()=>{$('tl').innerHTML=W.map(w=>`<div class="ev"><h4>${t(w[3],w[4])}</h4><p>${t(w[5],w[6])}</p></div>`).join('')};
 
 /* 成員：photo 是 img/ 底下的路徑；duty 用下面 DUTY 的中文名稱 */
 const DUTY={"企劃負責人":"Project lead","聯絡窗口":"Main contact","遊戲機制設計":"Game mechanics","醫學內容與審閱":"Medical content & review","試玩與驗證":"Playtesting","財務／印刷與募資":"Finance, printing & crowdfunding","美術":"Art","教案與教學設計":"Lesson design","社群經營":"Social media","商業分析":"Business analysis","市場調查":"Market research","企劃書撰寫":"Proposal writing","網頁製作":"Web development","遊戲模擬":"Game simulation","宣傳影片製作":"Promo videos","資安":"Cybersecurity","商標與授權":"Trademarks & licensing"};
 const T=[
 {nick:"",name:"焦傳金",en:"Chuan-Chin Chiao",role:["指導老師","Advisor"],dept:["國立清華大學 生命科學系 教授","Professor, Department of Life Science, National Tsing Hua University"],photo:"team/chiao.webp",duty:[],exp:null},
-{nick:"Peter",name:"楊承鑫",role:["組長・共同創辦人","Team lead & co-founder"],dept:["國立清華大學 清華學院學士班 二年級","Sophomore, Tsing Hua College, National Tsing Hua University"],photo:"team/peter.webp",
+{nick:"Peter",name:"楊承鑫",role:["組長・共同創辦人","Team lead & co-founder"],dept:["國立清華大學 清華學院學士班","Tsing Hua College, National Tsing Hua University"],photo:"team/peter.webp",
  duty:["企劃負責人","聯絡窗口","遊戲機制設計","醫學內容與審閱","試玩與驗證","財務／印刷與募資"],
  exp:[["腦科學競賽","Brain science competition","2025 亞洲青少年腦科學大賽亞軍（亞洲資優教育協會主辦）","Runner-up, 2025 Asian Youth Brain Science Competition"],
  ["腦科學研究","Brain science research","台大心理系曾祥非教授實驗室專題生（2026 起），以 PsychoPy 建置 P300 隱藏資訊測驗（ERP-CIT）實驗，並以 MATLAB（EEGLAB）完成腦波前處理與特徵分析","Undergraduate researcher in Prof. Tseng's lab, Department of Psychology, National Taiwan University (2026–). Built a P300 concealed information test (ERP-CIT) in PsychoPy and did EEG preprocessing and feature analysis in MATLAB (EEGLAB)"],
  ["腦機介面","Brain-computer interfaces","清大獨立研究（2025–2026），建立即時 EEG 睡眠階段分類流程，設計在淺眠時喚醒的智慧鬧鐘","NTHU independent study (2025–2026): a real-time EEG sleep-stage classifier and a smart alarm that wakes you during light sleep"],
  ["實驗設計","Experimental design","高中起投入腦波研究，獨立完成「聽音樂對學習成效之成效」研究，以額葉 theta 與頂葉 alpha 腦波衡量專注度與放鬆度","EEG research since high school, including an independent study on how listening to music affects learning, using frontal theta and parietal alpha to measure focus and relaxation"],
  ["跨領域基礎","Interdisciplinary coursework","修習普通心理學、人類神經影像學、計算神經科學導論、生命科學導論、腦機介面、神經心理學、計算機程式設計","General Psychology, Human Neuroimaging, Introduction to Computational Neuroscience, Introduction to Life Science, Brain-Computer Interfaces, Neuropsychology, Computer Programming"]]},
-{nick:"Swan",name:"孫婉恩",role:["共同創辦人","Co-founder"],dept:["國立清華大學 生命科學系 二年級","Sophomore, Department of Life Science, National Tsing Hua University"],photo:"studio.webp",duty:["遊戲機制設計","美術","醫學內容與審閱","教案與教學設計","試玩與驗證","社群經營"],
+{nick:"Swan",name:"孫婉恩",role:["共同創辦人","Co-founder"],dept:["國立清華大學 生命科學系","Department of Life Science, National Tsing Hua University"],photo:"studio.webp",duty:["遊戲機制設計","美術","醫學內容與審閱","教案與教學設計","試玩與驗證","社群經營"],
  exp:[["遊戲機制與企劃","Game design and planning","114-2 產業創新課程實作，設計類似劇本殺的遊戲。2026 清大生科營活動股員，負責設計活動關卡、遊戲流程與玩法","Designed a murder-mystery-style game in an industry innovation course (spring 2026). Activity team member at the 2026 NTHU Life Science Camp, designing challenges, game flow and rules"],
  ["美術與視覺","Art and visual design","2023 星空聯合志工隊攝影美宣組員，設計營服、大型主題海報與名牌。彰化女中卡拉合唱社第五屆社服設計。何應瑞教授講座宣傳海報設計","Photography and visual design for the 2023 Starry Sky volunteer team: camp shirts, large theme posters and name tags. Club shirt for the Changhua Girls' Senior High choir club. Promotional poster for Prof. Ho Ying-Jui's talk"],
  ["醫學與生命科學","Medicine and life science","2024 彰化基督教醫院暑期志工。修習生命科學一、二、癌症導論、動物生理學、生態多樣性、生物化學、基礎生命科學實驗","Summer volunteer at Changhua Christian Hospital (2024). Courses in Life Science I and II, Introduction to Cancer, Animal Physiology, Biodiversity, Biochemistry and Basic Life Science Lab"],
  ["教學設計","Teaching","2025 年 3 月至 8 月擔任國小補習班實驗課老師。彰化女中第八屆創意科學社教學兼活動，獨立設計社課內容","Science lab teacher at an elementary school tutoring center (March to August 2025). Taught and independently designed sessions for the Changhua Girls' Senior High creative science club"],
  ["活動執行與團隊合作","Events and teamwork","2023 星空聯合志工隊、2026 清大生科營。2023–2025 燈塔蠟燭活動新生始業輔導員。何應瑞教授講座籌備","2023 Starry Sky volunteer team and 2026 NTHU Life Science Camp. Freshman orientation mentor for the Lighthouse Candle event (2023–2025). Organizing team for Prof. Ho Ying-Jui's talk"],
  ["社群經營","Social media","彰化女中第八屆創意科學社社群媒體經營，發布社課紀錄並與友社聯絡","Ran social media for the Changhua Girls' Senior High creative science club, posting session recaps and liaising with partner clubs"]]},
-{nick:"",name:"凃智中",role:["成員","Member"],dept:["國立清華大學 工業工程與工程管理學系 三年級","Junior, Department of Industrial Engineering and Engineering Management, National Tsing Hua University"],photo:"studio.webp",duty:["商業分析","市場調查","企劃書撰寫","教案與教學設計"],
+{nick:"",name:"凃智中",role:["成員","Member"],dept:["國立清華大學 工業工程與工程管理學系","Department of Industrial Engineering and Engineering Management, National Tsing Hua University"],photo:"studio.webp",duty:["商業分析","市場調查","企劃書撰寫","教案與教學設計"],
  exp:[["商業分析訓練","Business training","STP 種子人才培訓計畫學員（第 27 屆），受訓商業分析與市場調查，並與時報資訊合作開發新聞互動遊戲","STP Seed Talent Program (cohort 27): trained in business analysis and market research, and co-developed an interactive news game with China Times Information"],
  ["教育創業","Education startup","普拉傑工作室創辦人，獲教育部中小學數位轉型計畫（大學教育學院承辦）認可，預計 115 學年度下學期起承接新竹縣約 3 所公立國中的數位轉型教育","Founder of 普拉傑 Studio, recognized by the Ministry of Education's K–12 digital transformation program (run by a university college of education). Expected to lead digital transformation teaching at about 3 public junior high schools in Hsinchu County from spring 2027"],
  ["客戶專案","Client projects","金亞智能、楠佶科技專案代表，釐清客戶需求並與團隊設計解決方案","Project representative for 金亞智能 and 楠佶科技, clarifying client needs and designing solutions with the team"],
  ["數據分析","Data analysis","清大設計思考與數據分析社專案生，與顧問公司開發製造業儀表板","Project member of the NTHU Design Thinking and Data Analytics Club, building a manufacturing dashboard with a consulting firm"],
  ["熟悉學校端","School experience","國高中家教，新竹私立國中課輔老師","Tutor for junior and senior high school students, and after-school tutor at a private junior high in Hsinchu"],
  ["提案競賽","Pitch competitions","2026 梅竹黑客松 Google 組亞軍。2026 AI Manufacturing 璞玉獎","Runner-up, Google track, 2026 Mei-Chu Hackathon. 璞玉 Award, 2026 AI Manufacturing"]]},
-{nick:"David",name:"陳勇叡",role:["成員","Member"],dept:["國立清華大學 資訊工程學系 三年級","Junior, Department of Computer Science, National Tsing Hua University"],photo:"studio.webp",duty:["網頁製作","遊戲模擬","宣傳影片製作"],
+{nick:"David",name:"陳勇叡",role:["成員","Member"],dept:["國立清華大學 資訊工程學系","Department of Computer Science, National Tsing Hua University"],photo:"studio.webp",duty:["網頁製作","遊戲模擬","宣傳影片製作"],
  exp:[["遊戲開發","Game development","遊戲程式設計課開發 3D 射擊遊戲。軟體設計實驗開發 3D 太空飛船對戰模擬遊戲","Built a 3D shooter in a game programming course, and a 3D spaceship battle simulator in a software design lab"],
  ["自動化","Automation","串接 Gmail API 讀取 WordPress 訂單狀態並自動回信","Gmail API integration that reads WordPress order status and replies automatically"],
  ["計算神經科學","Computational neuroscience","果蠅全腦 LIF 模型，分析嗅覺受器神經元到下行神經元的反應","Whole-brain LIF model of the fruit fly, analyzing responses from olfactory receptor neurons to descending neurons"],
  ["機器學習","Machine learning","以 ENAS 優化 Transformer++ 架構，並以訓練同步高頻 pruning 優化 Transformer","Optimized a Transformer++ architecture with ENAS, and Transformer training with synchronous high-frequency pruning"]]},
-{nick:"蠹魚",name:"杜宇翔",role:["成員","Member"],dept:["",""],photo:"studio.webp",duty:["網頁製作","資安","商標與授權"],
+{nick:"蠹魚",name:"杜宇翔",role:["成員","Member"],dept:["國立清華大學 資訊工程學系","Department of Computer Science, National Tsing Hua University"],photo:"studio.webp",duty:["網頁製作","資安","商標與授權"],
  exp:[["資安競賽","Cybersecurity competition","全國技能競賽網路安全職類第二名","2nd place, Cyber Security, National Skills Competition"]]}];
-const D=["",...new Set(T.flatMap(m=>m.duty))];
 let duty="";
 const drawLab=()=>{
-  $('duties').innerHTML=D.map(d=>`<button class="chip" data-d="${esc(d)}" aria-pressed="${d===duty}">${d?esc(t(d,DUTY[d]||d)):t('全部','All')}</button>`).join('');
   $('lab').innerHTML=T.map(m=>{
     const main=lang==='en'?(m.en||m.nick||m.name):(m.name||m.nick),sub=lang==='en'?(m.en?m.name:(m.nick&&m.name?m.name:'')):(m.name&&m.nick?m.nick:''),has=!duty||m.duty.includes(duty);
     const badge=m.role[0].includes('組長')?t('組長','Lead'):m.role[0]==='指導老師'?t('指導老師','Advisor'):'';
@@ -478,7 +474,6 @@ const drawLab=()=>{
     <p class="role">${esc(t(...m.role))}${m.dept[0]?'<br>'+esc(t(...m.dept)):''}</p>
     <div class="duty">${m.duty.map(d=>`<span class="${d===duty?'on':''}">${esc(t(d,DUTY[d]||d))}</span>`).join('')}</div>
     ${m.exp?`<details><summary>${t('相關經歷','Experience')}</summary>${m.exp.length?`<ul>${m.exp.map(x=>`<li><b>${esc(t(x[0],x[1]))}</b>${esc(t(x[2],x[3]))}</li>`).join('')}</ul>`:`<p class="empty">${t('經歷整理中。','Coming soon.')}</p>`}</details>`:''}</div></article>`}).join('')};
-$('duties').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;duty=b.dataset.d;drawLab()});
 
 /* 語言切換 */
 const I=[...document.querySelectorAll('[data-en]')];I.forEach(e=>e.dataset.zh=e.innerHTML);
