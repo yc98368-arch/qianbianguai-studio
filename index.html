@@ -200,7 +200,9 @@ nav .right{display:flex;gap:8px;align-items:center}
 .rec{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);background:var(--soft)}
 .rec:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.rec:nth-child(even) figure{order:2}
 .rec figure{margin:0;overflow:hidden;background:#111;max-height:640px;min-height:320px}
-.rec img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.rec img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
+.rec.tall figure{max-height:none}.rec.tall img{height:auto}
+@media(max-width:760px){.rec.tall figure{max-height:560px}.rec.tall img{height:100%}}
 .rec:hover img{transform:scale(1.03)}
 .rec .tx{padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:12px}
 .rec time{font-family:Anton,sans-serif;font-size:clamp(32px,4vw,52px);line-height:1}
@@ -422,7 +424,7 @@ $('reset').onclick=()=>{Object.assign(S,{v:5,hand:6,over:false});startTurn();log
 const R=[
 ["2026-12-17","events/kainan-2026-12.webp","開南大學創業個案競賽","Kainan University Entrepreneurship Case Competition","以 SOMA 腦科學派對卡牌遊戲參賽，進入決賽並拿下第三名。","We entered with SOMA, our brain science party card game, made the final round and placed third.","第三名","3rd place",[]],
 ["2026-03-15","events/lecture-2026-03.webp","清華大學 114-2 學期共學圈圈：何應瑞教授講座","NTHU Co-learning Circle (spring 2026): talk by Prof. Ho Ying-Jui","獲清華大學 114-2 學期「共學圈圈」計畫補助，邀請中山醫學大學何應瑞教授主講神經科學與心理健康講座「躁動年代不安的靈魂：腦神經、心理與精神疾病」。","Funded by NTHU's Co-learning Circle program for the spring 2026 semester, we invited Prof. Ho Ying-Jui of Chung Shan Medical University to give a talk on neuroscience and mental health, \"Restless souls in a restless age: the brain, the mind and mental illness.\"","計畫補助","Grant funded",[["47","人參與","attendees"]]]];
-const drawRecs=()=>{$('recs').innerHTML=R.map(r=>`<article class="rec"><figure><img loading="lazy" src="img/${r[1]}" alt="${esc(t(r[2],r[3]))}"></figure><div class="tx"><time datetime="${r[0]}">${r[0].replace(/-/g,'.')}</time><span class="badge">${t(r[6],r[7])}</span><h3>${t(r[2],r[3])}</h3><p>${esc(t(r[4],r[5]))}</p>${r[8].length?`<div class="kv">${r[8].map(k=>`<div><b>${k[0]}</b><span>${t(k[1],k[2])}</span></div>`).join('')}</div>`:''}</div></article>`).join('')};
+const drawRecs=()=>{$('recs').innerHTML=R.map(r=>`<article class="rec${r[1].includes('kainan')?' tall':''}"><figure><img loading="lazy" src="img/${r[1]}" alt="${esc(t(r[2],r[3]))}"></figure><div class="tx"><time datetime="${r[0]}">${r[0].replace(/-/g,'.')}</time><span class="badge">${t(r[6],r[7])}</span><h3>${t(r[2],r[3])}</h3><p>${esc(t(r[4],r[5]))}</p>${r[8].length?`<div class="kv">${r[8].map(k=>`<div><b>${k[0]}</b><span>${t(k[1],k[2])}</span></div>`).join('')}</div>`:''}</div></article>`).join('')};
 
 /* 作品與試玩：[大數字, 單位中, 單位英, 標題中, 標題英, 說明中, 說明英] */
 const W=[
