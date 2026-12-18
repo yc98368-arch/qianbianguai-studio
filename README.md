@@ -1,0 +1,31 @@
+# 千變怪工作室官網
+
+SOMA 腦科學桌遊的官方網站，單頁純 HTML／CSS／JavaScript，不需要安裝或編譯。
+
+- 線上網址（GitHub Pages）：https://yc98368-arch.github.io/qianbianguai-studio/
+- 部署方式：推到 `main` 分支後，GitHub Pages 會在 1 到 2 分鐘內自動更新。
+
+## 檔案
+
+| 檔案 | 內容 |
+|---|---|
+| `index.html` | 整個網站，樣式在 `<style>`、互動在最下面的 `<script>` |
+| `img/*.webp` | 角色圖（已去背、縮到 640px 內）、工作室頭像 `studio.webp`、主機外觀 `ultra.webp` |
+| `.nojekyll` | 讓 GitHub Pages 直接提供檔案，不經過 Jekyll |
+
+## 常改的地方
+
+- **角色列**：`index.html` 最下面 `<script>` 裡的 `C` 陣列，每列是 `[圖檔名, 名稱, 類別, 一句說明]`。新增角色時把圖放進 `img/`，再加一列。
+- **配色**：`<style>` 開頭的 `:root`，`--blue` 千變怪藍、`--navy` 墨色、`--yel` 黃色。
+- **深色模式**：用 `light-dark()` 和 `prefers-color-scheme` 自動切換。
+- **字型**：Google Fonts 的 Noto Sans TC 與 Anton。
+
+## 本機預覽
+
+直接用瀏覽器開 `index.html`，或在資料夾內執行 `python3 -m http.server` 後開 http://localhost:8000 。
+
+## 安全注意
+
+- 這是靜態網站，沒有後端、表單或資料庫，也沒有任何金鑰或密碼，請不要把帳號密碼放進這個專案。
+- 外部資源只有 Google Fonts 和 Instagram 連結。
+- 角色圖與文字皆為千變怪工作室原創，原始高解析度圖稿不在這個專案裡。
