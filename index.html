@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>千變怪工作室官網</title>
+<meta name="claude:search" content="千變怪工作室的官方網站，介紹腦科學派對卡牌遊戲 SOMA、三種產品版本、角色卡牌、玩法與團隊。黑白大字、滿版大圖的運動品牌風格版面，有導覽列、主視覺、精選產品、可左右滑動的角色列與頁尾。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0c);--ink:light-dark(#111,#f5f5f5);--mute:light-dark(#707072,#9e9ea0);--soft:light-dark(#f5f5f5,#1a1a1c);--line:light-dark(#e5e5e5,#2a2a2d);--blue:#2F6BD8;--yel:#FFE36E;--navy:#1C2340}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:max(3vw,16px)}
+.util{background:var(--soft);font-size:13px}
+.util .wrap{display:flex;justify-content:flex-end;gap:14px;height:36px;align-items:center}
+.util a{text-decoration:none}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid transparent}
+nav .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;text-decoration:none}
+.logo img{width:40px;height:40px;border-radius:50%}
+.links{display:flex;justify-content:center;gap:clamp(12px,2.4vw,28px);font-weight:500}
+.links a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.links a:hover{border-color:var(--ink)}
+.search{background:var(--soft);border-radius:99px;padding:8px 16px;font-size:15px;color:var(--mute);white-space:nowrap}
+.promo{background:var(--soft);text-align:center;padding:12px 16px}
+.promo b{display:block;font-size:15px}.promo span{font-size:13px}
+.hero{position:relative;background:var(--blue);overflow:hidden;height:clamp(360px,62vw,680px)}
+.hero .chars{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:0}
+.hero .chars img{height:92%;width:auto;object-fit:contain;margin-inline:-3%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.25))}
+.hero .chars img:nth-child(2){height:100%;z-index:2}
+.hero .big{position:absolute;left:0;right:0;top:4%;text-align:center;font-family:Anton,Impact,sans-serif;font-size:clamp(90px,26vw,360px);line-height:1;color:rgba(255,255,255,.14);letter-spacing:.02em;pointer-events:none}
+.tag{position:absolute;left:max(3vw,16px);bottom:20px;background:#fff;color:#111;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:700;z-index:3}
+.head{text-align:center;padding:40px 16px 56px}
+.head small{font-weight:500}
+.head h1{font-family:Anton,"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(44px,9vw,104px);line-height:1;margin:8px 0 14px;letter-spacing:-.01em}
+.head h1 span{font-family:"Noto Sans TC",sans-serif}
+.head p{max-width:560px;margin:0 auto 22px}
+.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:500;text-decoration:none;border:0;font:inherit;font-weight:500;cursor:pointer}
+.btn.w{background:#fff;color:#111}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h2{font-size:clamp(22px,2.4vw,26px);font-weight:500;margin:0 0 18px}
+section{padding-block:clamp(36px,5vw,72px)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+.tile{position:relative;overflow:hidden;aspect-ratio:1/1.05;display:flex;align-items:flex-end;text-decoration:none}
+.tile .art{position:absolute;inset:0 0 34% 0;display:grid;place-items:center;padding-top:6%}
+.tile .art img{max-height:100%;max-width:86%;object-fit:contain}
+.tile .cap{position:relative;padding:clamp(20px,3vw,44px);color:#fff}
+.tile .cap small{font-size:15px}
+.tile .cap h3{font-size:clamp(24px,2.6vw,32px);margin:2px 0 14px;line-height:1.2;font-weight:700}
+.t1{background:#1C2340}.t2{background:#111}
+.t2{background:radial-gradient(circle at 50% 30%,#3a3f55,#111 62%)}.t2 .art img{filter:drop-shadow(0 30px 30px rgba(0,0,0,.6))}
+.rowhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:20px;cursor:pointer}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,calc((100% - 36px)/4));gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+@media(max-width:900px){.rail{grid-auto-columns:minmax(220px,62%)}}
+.card{scroll-snap-align:start}
+.card .pic{background:var(--soft);aspect-ratio:1;position:relative}.card .pic img{position:absolute;inset:10%;width:80%;height:80%;object-fit:contain}
+.card b{display:block;margin-top:12px;font-weight:500}
+.card .kind{color:var(--mute);font-size:15px}
+.card p{margin:4px 0 0;font-size:15px}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.ph{background:var(--soft);padding:24px;display:flex;flex-direction:column;gap:6px}
+.ph .n{font-family:Anton,sans-serif;font-size:clamp(56px,7vw,88px);line-height:1}
+.ph h3{margin:0;font-size:20px}
+.ph p{margin:0;color:var(--mute);font-size:15px}
+.ph.hot{background:var(--yel);color:#111}.ph.hot p{color:#3a3a3a}
+.ph.burn{background:#111;color:#fff}.ph.burn p{color:#bbb}
+:root[data-theme=dark] .ph.burn,.burnfix{}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ph.burn{background:#fff;color:#111}:root:not([data-theme=light]) .ph.burn p{color:#555}}
+:root[data-theme=dark] .ph.burn{background:#fff;color:#111}:root[data-theme=dark] .ph.burn p{color:#555}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px}
+.panel{background:var(--soft);padding:clamp(24px,4vw,56px)}
+.panel h3{font-size:clamp(28px,3.4vw,44px);line-height:1.1;margin:0 0 16px;font-weight:900}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.list li{border-top:1px solid var(--line);padding-top:12px}
+.list li b{display:block}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;align-items:stretch}
+@media(max-width:760px){.about{grid-template-columns:1fr}.links{display:none}.search{display:none}nav .wrap{grid-template-columns:1fr auto}}
+.about .face{background:var(--blue);display:grid;place-items:center;padding:40px}
+.about .face img{width:min(320px,80%);border-radius:50%;border:6px solid #fff}
+.team{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.team span{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:15px}
+.cta{background:#111;color:#fff;text-align:center}
+.cta h2{font-family:Anton,"Noto Sans TC",sans-serif;font-size:clamp(40px,7vw,84px);line-height:1;margin:0 0 14px;font-weight:900}
+.cta p{color:#cfcfcf;max-width:520px;margin:0 auto 22px}
+footer{background:#111;color:#fff;border-top:1px solid #2a2a2a;font-size:14px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px;padding-block:40px}
+footer h4{margin:0 0 10px;font-size:15px}
+footer a,footer p{color:#9e9ea0;text-decoration:none;display:block;margin:0 0 8px}
+footer .bot{border-top:1px solid #2a2a2a;padding-block:18px;color:#9e9ea0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:600px){.tile{aspect-ratio:3/4}.tile .art{inset:0 0 42% 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="util"><div class="wrap"><a href="#about">關於我們</a><span>|</span><a href="#contact">聯絡我們</a></div></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><img src="img/studio.webp" alt="千變怪工作室頭像">千變怪工作室</a>
+  <div class="links"><a href="#products">產品</a><a href="#cards">角色</a><a href="#play">玩法</a><a href="#science">腦科學</a><a href="#about">團隊</a></div>
+  <span class="search">搜尋 SOMA</span>
+</div></nav>
+<div class="promo" id="top"><b>SOMA 腦科學桌遊</b><span>3–6 人・約 15 分鐘・12 歲以上・118 張牌</span></div>
+
+<div class="hero" aria-label="SOMA 角色主視覺">
+  <div class="big">SOMA</div>
+  <div class="chars">
+    <img src="img/cortisol.webp" alt="皮質醇角色">
+    <img src="img/dopamine.webp" alt="多巴胺角色">
+    <img src="img/glutamate.webp" alt="麩胺酸角色">
+  </div>
+  <span class="tag">千變怪工作室原創角色</span>
+</div>
+<div class="head">
+  <small>一款關於大腦的派對卡牌遊戲</small>
+  <h1>別讓大腦<span>燒毀</span></h1>
+  <p>全場共用一個興奮指數。推得越高，一回合能出越多牌，推過 10 就要抽一堆牌回來。每張牌的玩法，都是一個真實的腦科學概念。</p>
+  <div class="btns"><a class="btn" href="#play">看怎麼玩</a><a class="btn" href="#products">認識產品</a></div>
+</div>
+
+<section class="wrap" id="products">
+  <h2>精選</h2>
+  <div class="feat">
+    <a class="tile t1" href="#cards"><div class="art"><img src="img/serotonin.webp" alt="血清素角色"></div>
+      <div class="cap"><small>SOMA Classic</small><h3>118 張牌，<br>打開就能玩</h3><span class="btn w">認識角色</span></div></a>
+    <a class="tile t2" href="#science"><div class="art"><img src="img/ultra.webp" alt="SOMA Ultra 主機外觀"></div>
+      <div class="cap"><small>SOMA Smart・SOMA Ultra</small><h3>NFC 感應主機，<br>自動算指數、配情境音樂</h3><span class="btn w">看主機</span></div></a>
+  </div>
+</section>
+
+<section class="wrap" id="cards">
+  <div class="rowhead"><h2>人氣角色</h2><div class="arrows"><button id="prev" aria-label="上一個">‹</button><button id="next" aria-label="下一個">›</button></div></div>
+  <div class="rail" id="rail"></div>
+</section>
+
+<section class="wrap" id="play">
+  <h2>一個數字，決定你能出幾張牌</h2>
+  <div class="phases">
+    <div class="ph"><span class="n">0–3</span><h3>低迷期</h3><p>這回合最多出 1 張。</p></div>
+    <div class="ph"><span class="n">4–7</span><h3>平穩期</h3><p>最多 2 張，而且不同名。</p></div>
+    <div class="ph hot"><span class="n">8–10</span><h3>亢奮期</h3><p>同色牌不限張數，一口氣衝。</p></div>
+    <div class="ph burn"><span class="n">10+</span><h3>燒毀！</h3><p>回合結束還超過 10，抽「出牌數 × 2」張，指數回到 5。</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="science">
+  <div class="split">
+    <div class="panel"><h3>玩法本身<br>就是科學</h3><p>卡牌不只在牌面寫知識，機制本身就在模擬大腦。</p>
+      <ul class="list">
+        <li><b>多巴胺：先預測，再揭曉</b>猜下一位玩家會出幾張牌。預測和結果的落差，就是大腦學習的訊號。</li>
+        <li><b>阿茲海默症：新抽的牌不能看</b>舊牌還能用，新牌只能蓋著，就像新記憶難以形成。</li>
+        <li><b>順情境：同樣的樂器，多棄一張</b>情境依賴記憶，回到學習時的情境比較容易想起來。</li>
+      </ul></div>
+    <div class="panel"><h3>智慧主機<br>Smart 與 Ultra</h3><p>把卡牌放上 NFC 感應區，主機自動計算興奮指數，並依情境牌切換樂器與節奏。</p>
+      <ul class="list">
+        <li><b>四顆實體按鈕</b>休息、結束回合、+1、−1。</li>
+        <li><b>情境音樂</b>樂器跟著情境區最上面那張牌切換，燒毀時音樂中斷。</li>
+        <li><b>原創外殼</b>3D 列印外殼，喇叭孔開在千變怪的腦紋裡。</li>
+      </ul></div>
+  </div>
+</section>
+
+<section class="wrap" id="about">
+  <div class="about">
+    <div class="face"><img src="img/studio.webp" alt="千變怪工作室頭像"></div>
+    <div class="panel"><h3>千變怪工作室</h3>
+      <p>我們是國立清華大學的學生團隊，想把大腦裡看不見的化學變化，變成一桌人可以一起笑、一起算計的遊戲。指導老師為清大生命科學系焦傳金老師。</p>
+      <p><b>尊重原則</b>：紫色牌上是真實的疾病。我們玩的是體驗「限制」，不模仿症狀，病名不當形容詞，任何人都能在開局前安心退牌。</p>
+      <div class="team"><span>楊承鑫（組長）</span><span>孫婉恩</span><span>凃智中</span><span>杜宇翔</span><span>陳勇叡</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact"><div class="wrap">
+  <h2>一起玩大腦</h2>
+  <p>科普短影音規劃中，追蹤 IG・Threads 的 @qianbrain.office，取得試玩與上市消息。</p>
+  <div class="btns"><a class="btn w" href="https://www.instagram.com/qianbrain.office/">追蹤 Instagram</a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><h4>產品</h4><a href="#products">SOMA Classic</a><a href="#products">SOMA Smart</a><a href="#products">SOMA Ultra</a></div>
+    <div><h4>探索</h4><a href="#cards">角色</a><a href="#play">玩法</a><a href="#science">腦科學</a></div>
+    <div><h4>關於千變怪</h4><a href="#about">團隊</a><p>國立清華大學</p></div>
+    <div><h4>社群</h4><a href="https://www.instagram.com/qianbrain.office/">Instagram @qianbrain.office</a><p>Threads @qianbrain.office</p></div>
+  </div>
+  <div class="bot"><span>© 2026 千變怪工作室</span><span>卡牌圖像與內容皆為團隊原創</span></div>
+</div></footer>
+
+<script>
+{
+const C=[
+["dopamine","多巴胺","神經傳導物質","先預測下一位會出幾張牌，猜中就多棄一張。"],
+["glutamate","麩胺酸","神經傳導物質","主要的興奮性物質，指數 +1，不計出牌上限。"],
+["gaba","GABA","神經傳導物質","負責抑制，打出來讓指數往下降。"],
+["cortisol","皮質醇","壓力荷爾蒙","壓力一來，指數 +1。"],
+["serotonin","血清素","神經傳導物質","強迫症的緩解藥。"],
+["adhd","ADHD","大腦疾病","可以分享給別人，用多巴胺緩解。"],
+["parkinson","帕金森氏症","大腦疾病","打在對手身上，用多巴胺緩解。"],
+["runner","跑者愉悅","生活狀態","擋掉別人指定你的牌。"],
+["caffeine","咖啡因過量","生活狀態","提神過頭，也會付出代價。"],
+["choice","選擇障礙","生活狀態","選項太多，反而什麼都出不了。"],
+["revenge","報復性熬夜","生活狀態","白天被偷走的時間，晚上要討回來。"],
+["social","社交耗竭","生活狀態","電量見底的社交機器。"]];
+const rail=document.getElementById('rail');
+rail.innerHTML=C.map(c=>`<div class="card"><div class="pic"><img loading="lazy" src="img/${c[0]}.webp" alt="${c[1]}角色"></div><b>${c[1]}</b><span class="kind">${c[2]}</span><p>${c[3]}</p></div>`).join('');
+const step=d=>rail.scrollBy({left:d*rail.clientWidth*0.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+rail.tabIndex=0;rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+}
+</script>
+</body>
+</html>
