@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>千變怪工作室官網</title>
-<meta name="claude:search" content="千變怪工作室的官方網站，介紹腦科學派對卡牌遊戲 SOMA、三種產品版本、可篩選的角色卡牌、可以親手操作的興奮指數試玩、團隊經歷與成員介紹。黑白大字、滿版大圖的運動品牌風格版面，成員區像研究室的成員頁，有照片、經歷與負責內容。">
+<meta name="claude:search" content="千變怪工作室（Qianbianguai Studio）的中英雙語官方網站，介紹腦科學派對卡牌遊戲 SOMA、三種產品版本、可篩選的角色卡牌、可以親手操作的興奮指數試玩、活動紀錄、作品與成員介紹，可切換中文與英文。黑白大字、滿版大圖的運動品牌風格版面，成員區像研究室的成員頁，有照片、經歷與負責內容。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -193,163 +193,190 @@ footer .bot{border-top:1px solid #2a2a2a;padding-block:18px;color:#9e9ea0;displa
 .drop a{padding:12px 0;font-size:20px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--line)}
 .tile{aspect-ratio:3/4}.tile .art{inset:0 0 42% 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+.lang{border:0;background:var(--ink);color:var(--bg);border-radius:99px;min-height:40px;padding:0 16px;cursor:pointer;font-weight:700;font-size:14px;white-space:nowrap}
+.lang:hover{opacity:.8}
+nav .right{display:flex;gap:8px;align-items:center}
+.util button{border:0;background:none;cursor:pointer;font-size:13px;padding:0}
+.recs{display:grid;gap:12px}
+.rec{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);background:var(--soft)}
+.rec:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.rec:nth-child(even) figure{order:2}
+.rec figure{margin:0;overflow:hidden;background:#111;max-height:640px;min-height:320px}
+.rec img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.rec:hover img{transform:scale(1.03)}
+.rec .tx{padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.rec time{font-family:Anton,sans-serif;font-size:clamp(32px,4vw,52px);line-height:1}
+.rec h3{margin:0;font-size:clamp(24px,2.6vw,34px);line-height:1.2;font-weight:900}
+.rec .badge{align-self:flex-start;background:var(--yel);color:#111;border-radius:99px;padding:4px 14px;font-weight:700;font-size:14px}
+.rec p{margin:0;color:var(--mute)}
+.rec .kv{display:flex;gap:24px;flex-wrap:wrap;margin-top:6px}
+.rec .kv b{display:block;font-family:Anton,"Noto Sans TC",sans-serif;font-size:36px;line-height:1;font-weight:400}
+.rec .kv span{font-size:14px;color:var(--mute)}
+:lang(en) .head h1{font-size:clamp(40px,7.4vw,96px)}
+@media(max-width:760px){.rec,.rec:nth-child(even){grid-template-columns:1fr}.rec:nth-child(even) figure{order:0}.rec figure{max-height:520px}}
 </style>
 </head>
 <body>
-<div class="util"><div class="wrap"><a href="#about">關於我們</a><span>|</span><a href="#contact">聯絡我們</a></div></div>
+<div class="util"><div class="wrap"><a href="#about" data-en="About us">關於我們</a><span>|</span><a href="#contact" data-en="Contact">聯絡我們</a><span>|</span><button class="langbtn" data-lang-toggle>English</button></div></div>
 <nav id="nav"><div class="wrap">
-  <a class="logo" href="#top"><img src="img/studio.webp" alt="千變怪工作室頭像">千變怪工作室</a>
-  <div class="links"><a href="#products">產品</a><a href="#cards">角色</a><a href="#play">試玩</a><a href="#science">腦科學</a><a href="#about">關於我們</a><a href="#team">成員</a></div>
-  <button class="menu" id="menu" aria-label="選單" aria-expanded="false">☰</button>
+  <a class="logo" href="#top"><img src="img/studio.webp" alt=""><span data-en="Qianbianguai Studio">千變怪工作室</span></a>
+  <div class="links"><a href="#products" data-en="Products">產品</a><a href="#cards" data-en="Characters">角色</a><a href="#play" data-en="Try it">試玩</a><a href="#science" data-en="Science">腦科學</a><a href="#about" data-en="About">關於我們</a><a href="#events" data-en="Events">活動紀錄</a><a href="#team" data-en="Team">成員</a></div>
+  <div class="right"><button class="lang" data-lang-toggle aria-label="Switch language">EN</button><button class="menu" id="menu" aria-label="選單" aria-expanded="false">☰</button></div>
 </div>
-<div class="drop" id="drop"><a href="#products">產品</a><a href="#cards">角色</a><a href="#play">試玩</a><a href="#science">腦科學</a><a href="#about">關於我們</a><a href="#team">成員</a></div>
+<div class="drop" id="drop"><a href="#products" data-en="Products">產品</a><a href="#cards" data-en="Characters">角色</a><a href="#play" data-en="Try it">試玩</a><a href="#science" data-en="Science">腦科學</a><a href="#about" data-en="About">關於我們</a><a href="#events" data-en="Events">活動紀錄</a><a href="#team" data-en="Team">成員</a></div>
 </nav>
-<div class="promo" id="top"><b>SOMA 腦科學桌遊</b><span>3–6 人・約 15 分鐘・12 歲以上・118 張牌</span></div>
+<div class="promo" id="top"><b data-en="SOMA, a brain science board game">SOMA 腦科學桌遊</b><span data-en="3–6 players · about 15 minutes · ages 12+ · 118 cards">3–6 人・約 15 分鐘・12 歲以上・118 張牌</span></div>
 
-<div class="hero" id="hero" aria-label="SOMA 角色主視覺">
+<div class="hero" id="hero" aria-label="SOMA">
   <div class="big" data-d="6">SOMA</div>
   <div class="chars">
-    <img src="img/cortisol.webp" alt="皮質醇角色" data-d="14">
-    <img src="img/dopamine.webp" alt="多巴胺角色" data-d="26">
-    <img src="img/glutamate.webp" alt="麩胺酸角色" data-d="18">
+    <img src="img/cortisol.webp" alt="" data-d="14">
+    <img src="img/dopamine.webp" alt="" data-d="26">
+    <img src="img/glutamate.webp" alt="" data-d="18">
   </div>
-  <span class="tag">千變怪工作室原創角色</span>
+  <span class="tag" data-en="Original characters by Qianbianguai Studio">千變怪工作室原創角色</span>
 </div>
 <div class="head">
-  <small>一款關於大腦的派對卡牌遊戲</small>
-  <h1>別讓大腦<span>燒毀</span></h1>
-  <p>全場共用一個興奮指數。推得越高，一回合能出越多牌，推過 10 就要抽一堆牌回來。每張牌的玩法，都是一個真實的腦科學概念。</p>
-  <div class="btns"><a class="btn" href="#play">馬上試玩</a><a class="btn o" href="#products">認識產品</a></div>
+  <small data-en="A party card game about the brain">一款關於大腦的派對卡牌遊戲</small>
+  <h1 data-en="Don't let your brain burn out">別讓大腦<span>燒毀</span></h1>
+  <p data-en="Everyone shares one arousal meter. The higher it goes, the more cards you can play in a turn, but push it past 10 and you draw a pile of cards back. Every card's mechanic is a real brain science concept.">全場共用一個興奮指數。推得越高，一回合能出越多牌，推過 10 就要抽一堆牌回來。每張牌的玩法，都是一個真實的腦科學概念。</p>
+  <div class="btns"><a class="btn" href="#play" data-en="Try it now">馬上試玩</a><a class="btn o" href="#products" data-en="See products">認識產品</a></div>
 </div>
 
 <section class="wrap" id="products">
-  <h2>精選</h2>
+  <h2 data-en="Featured">精選</h2>
   <div class="feat">
-    <a class="tile t1" href="#cards"><div class="art"><img src="img/serotonin.webp" alt="血清素角色"></div>
-      <div class="cap"><small>SOMA Classic</small><h3>118 張牌，<br>打開就能玩</h3><span class="btn w">認識角色</span></div></a>
-    <a class="tile t2" href="#science"><div class="art"><img src="img/ultra.webp" alt="SOMA Ultra 主機外觀"></div>
-      <div class="cap"><small>SOMA Smart・SOMA Ultra</small><h3>NFC 感應主機，<br>自動算指數、配情境音樂</h3><span class="btn w">看主機</span></div></a>
+    <a class="tile t1" href="#cards"><div class="art"><img src="img/serotonin.webp" alt=""></div>
+      <div class="cap"><small>SOMA Classic</small><h3 data-en="118 cards,<br>ready to play">118 張牌，<br>打開就能玩</h3><span class="btn w" data-en="Meet the characters">認識角色</span></div></a>
+    <a class="tile t2" href="#science"><div class="art"><img src="img/ultra.webp" alt="SOMA Ultra"></div>
+      <div class="cap"><small>SOMA Smart・SOMA Ultra</small><h3 data-en="NFC smart console:<br>auto scoring, live soundtrack">NFC 感應主機，<br>自動算指數、配情境音樂</h3><span class="btn w" data-en="See the console">看主機</span></div></a>
   </div>
 </section>
 
 <section class="wrap" id="cards">
-  <div class="rowhead"><h2>人氣角色</h2><div class="arrows"><button id="prev" aria-label="上一個">‹</button><button id="next" aria-label="下一個">›</button></div></div>
+  <div class="rowhead"><h2 data-en="Popular characters">人氣角色</h2><div class="arrows"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div></div>
   <div class="chips" id="kinds"></div>
   <div class="rail" id="rail"></div>
 </section>
-<dialog id="dlg"><button class="x" id="x" aria-label="關閉">×</button><div class="dlg"><div class="pic"><img id="dImg" alt=""></div><div class="txt"><span class="kind" id="dKind"></span><h3 id="dName"></h3><p id="dTxt"></p></div></div></dialog>
+<dialog id="dlg"><button class="x" id="x" aria-label="Close">×</button><div class="dlg"><div class="pic"><img id="dImg" alt=""></div><div class="txt"><span class="kind" id="dKind"></span><h3 id="dName"></h3><p id="dTxt"></p></div></div></dialog>
 
 <section class="wrap" id="play">
-  <div class="rowhead"><h2>親手推推看興奮指數</h2></div>
+  <div class="rowhead"><h2 data-en="Push the arousal meter yourself">親手推推看興奮指數</h2></div>
   <div class="game">
     <div class="board" id="board">
-      <div class="num"><span class="v" id="v">5</span><div class="ph"><b id="phName">平穩期</b><span id="phRule">這回合最多出 2 張，而且不同名</span></div></div>
+      <div class="num"><span class="v" id="v">5</span><div class="ph"><b id="phName"></b><span id="phRule"></span></div></div>
       <div><div class="bar" id="bar"></div>
-      <div class="zones"><span>0–3 低迷</span><span>4–7 平穩</span><span>8–10 亢奮</span><span>11+ 燒毀</span></div></div>
-      <div class="stats"><div><b id="hand">6</b>手牌</div><div><b id="played">0</b>本回合出牌</div><div><b id="left">2</b>還能出</div></div>
+      <div class="zones"><span data-en="0–3 Low">0–3 低迷</span><span data-en="4–7 Steady">4–7 平穩</span><span data-en="8–10 Hyped">8–10 亢奮</span><span data-en="11+ Burnout">11+ 燒毀</span></div></div>
+      <div class="stats"><div><b id="hand">6</b><span data-en="Hand">手牌</span></div><div><b id="played">0</b><span data-en="Played this turn">本回合出牌</span></div><div><b id="left">2</b><span data-en="Can still play">還能出</span></div></div>
     </div>
     <div class="ctrl">
-      <h3>你的回合</h3>
-      <p>點牌打出去，再按結束回合。指數在回合結束時超過 10 就會燒毀。</p>
+      <h3 data-en="Your turn">你的回合</h3>
+      <p data-en="Tap a card to play it, then end your turn. If the meter is above 10 when your turn ends, you burn out.">點牌打出去，再按結束回合。指數在回合結束時超過 10 就會燒毀。</p>
       <div class="plays" id="plays"></div>
-      <div class="row"><button class="btn" id="end">結束回合</button><button class="btn o" id="rest">休息</button><button class="btn o" id="reset">重來</button></div>
-      <div class="log" id="log" aria-live="polite">開局：指數 5，手牌 6 張。先出一張牌試試看。</div>
-      <p>簡化的示範：手牌只有 6 張、只有三種牌，正式規則以說明書為準。</p>
+      <div class="row"><button class="btn" id="end" data-en="End turn">結束回合</button><button class="btn o" id="rest" data-en="Rest">休息</button><button class="btn o" id="reset" data-en="Restart">重來</button></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <p data-en="A simplified demo with a 6-card hand and three card types. The rulebook is the final word.">簡化的示範：手牌只有 6 張、只有三種牌，正式規則以說明書為準。</p>
     </div>
   </div>
 </section>
 
 <section class="wrap" id="science">
   <div class="split">
-    <div class="panel"><h3>玩法本身<br>就是科學</h3><p>卡牌不只在牌面寫知識，機制本身就在模擬大腦。</p>
+    <div class="panel"><h3 data-en="The rules<br>are the science">玩法本身<br>就是科學</h3><p data-en="The cards don't just print facts. The mechanics themselves simulate the brain.">卡牌不只在牌面寫知識，機制本身就在模擬大腦。</p>
       <ul class="list">
-        <li><b>多巴胺：先預測，再揭曉</b>猜下一位玩家會出幾張牌。預測和結果的落差，就是大腦學習的訊號。</li>
-        <li><b>阿茲海默症：新抽的牌不能看</b>舊牌還能用，新牌只能蓋著，就像新記憶難以形成。</li>
-        <li><b>順情境：同樣的樂器，多棄一張</b>情境依賴記憶，回到學習時的情境比較容易想起來。</li>
+        <li data-en="<b>Dopamine: predict, then reveal</b>Guess how many cards the next player will play. The gap between prediction and outcome is the brain's learning signal."><b>多巴胺：先預測，再揭曉</b>猜下一位玩家會出幾張牌。預測和結果的落差，就是大腦學習的訊號。</li>
+        <li data-en="<b>Alzheimer's disease: you can't look at new cards</b>Old cards still work, but newly drawn ones stay face down, just as new memories are hard to form."><b>阿茲海默症：新抽的牌不能看</b>舊牌還能用，新牌只能蓋著，就像新記憶難以形成。</li>
+        <li data-en="<b>Same context: same instrument, discard one more</b>Context-dependent memory: you recall things more easily in the setting where you learned them."><b>順情境：同樣的樂器，多棄一張</b>情境依賴記憶，回到學習時的情境比較容易想起來。</li>
       </ul></div>
-    <div class="panel"><h3>智慧主機<br>Smart 與 Ultra</h3><p>把卡牌放上 NFC 感應區，主機自動計算興奮指數，並依情境牌切換樂器與節奏。</p>
+    <div class="panel"><h3 data-en="Smart consoles<br>Smart and Ultra">智慧主機<br>Smart 與 Ultra</h3><p data-en="Place a card on the NFC reader and the console tracks the arousal meter for you, switching instruments and tempo with the context card.">把卡牌放上 NFC 感應區，主機自動計算興奮指數，並依情境牌切換樂器與節奏。</p>
       <ul class="list">
-        <li><b>四顆實體按鈕</b>休息、結束回合、+1、−1。</li>
-        <li><b>情境音樂</b>樂器跟著情境區最上面那張牌切換，燒毀時音樂中斷。</li>
-        <li><b>原創外殼</b>3D 列印外殼，喇叭孔開在千變怪的腦紋裡。</li>
+        <li data-en="<b>Four physical buttons</b>Rest, end turn, +1 and −1."><b>四顆實體按鈕</b>休息、結束回合、+1、−1。</li>
+        <li data-en="<b>Context music</b>The instrument follows the top card in the context pile, and the music cuts out when someone burns out."><b>情境音樂</b>樂器跟著情境區最上面那張牌切換，燒毀時音樂中斷。</li>
+        <li data-en="<b>Original enclosure</b>A 3D-printed case with speaker holes cut into the studio's brain folds."><b>原創外殼</b>3D 列印外殼，喇叭孔開在千變怪的腦紋裡。</li>
       </ul></div>
   </div>
 </section>
 
 <section class="about" id="about"><div class="wrap">
   <div class="top">
-    <div><small>關於千變怪工作室</small><h2>我們是一群來自國立清華大學的學生，想讓腦科學變得更有趣。</h2></div>
-    <div class="face"><img src="img/studio.webp" alt="千變怪工作室頭像"></div>
+    <div><small data-en="About Qianbianguai Studio">關於千變怪工作室</small><h2 data-en="We are students from National Tsing Hua University who want to make brain science more fun.">我們是一群來自國立清華大學的學生，想讓腦科學變得更有趣。</h2></div>
+    <div class="face"><img src="img/studio.webp" alt=""></div>
   </div>
   <div class="facts">
-    <div><b>2026.01</b><span>成立</span></div>
-    <div><b>5</b><span>位成員</span></div>
-    <div><b>4</b><span>個科系：清華學院學士班、工業工程與工程管理、生命科學、資訊工程</span></div>
-    <div><b>47</b><span>人參加我們辦的腦科學講座</span></div>
+    <div><b>2026.01</b><span data-en="Founded">成立</span></div>
+    <div><b>5</b><span data-en="Members">位成員</span></div>
+    <div><b>4</b><span data-en="Departments: Tsing Hua College, Industrial Engineering and Engineering Management, Life Science, Computer Science">個科系：清華學院學士班、工業工程與工程管理、生命科學、資訊工程</span></div>
+    <div><b>47</b><span data-en="People at our brain science talk">人參加我們辦的腦科學講座</span></div>
   </div>
 </div></section>
 
+<section class="wrap" id="events">
+  <h2 data-en="Event records">活動紀錄</h2>
+  <div class="recs" id="recs"></div>
+</section>
+
 <section class="wrap" id="works">
-  <h2>2026 年做過的事</h2>
+  <h2 data-en="Games and playtests">作品與試玩</h2>
   <div class="tl" id="tl"></div>
 </section>
 
 <section class="wrap" id="team">
-  <div class="rowhead"><h2>成員</h2></div>
-  <div class="chips" id="duties" aria-label="依負責內容篩選"></div>
+  <div class="rowhead"><h2 data-en="Team">成員</h2></div>
+  <div class="chips" id="duties"></div>
   <div class="lab" id="lab"></div>
-  <p class="note">尚未提供照片的成員暫以工作室頭像代替。</p>
+  <p class="note" data-en="Members without a photo yet are shown with the studio avatar.">尚未提供照片的成員暫以工作室頭像代替。</p>
 </section>
 
 <section class="cta" id="contact"><div class="wrap">
-  <h2>一起玩大腦</h2>
-  <p>科普短影音規劃中，追蹤 IG・Threads 的 @qianbrain.office，取得試玩與上市消息。</p>
-  <div class="btns"><a class="btn w" href="https://www.instagram.com/qianbrain.office/">追蹤 Instagram</a></div>
+  <h2 data-en="Play with your brain">一起玩大腦</h2>
+  <p data-en="Science shorts are on the way. Follow @qianbrain.office on Instagram and Threads for playtests and launch news.">科普短影音規劃中，追蹤 IG・Threads 的 @qianbrain.office，取得試玩與上市消息。</p>
+  <div class="btns"><a class="btn w" href="https://www.instagram.com/qianbrain.office/" data-en="Follow on Instagram">追蹤 Instagram</a></div>
 </div></section>
 
 <footer><div class="wrap">
   <div class="cols">
-    <div><h4>產品</h4><a href="#products">SOMA Classic</a><a href="#products">SOMA Smart</a><a href="#products">SOMA Ultra</a></div>
-    <div><h4>探索</h4><a href="#cards">角色</a><a href="#play">試玩</a><a href="#science">腦科學</a></div>
-    <div><h4>關於千變怪</h4><a href="#about">關於我們</a><a href="#works">做過的事</a><a href="#team">成員</a></div>
-    <div><h4>社群</h4><a href="https://www.instagram.com/qianbrain.office/">Instagram @qianbrain.office</a><p>Threads @qianbrain.office</p></div>
+    <div><h4 data-en="Products">產品</h4><a href="#products">SOMA Classic</a><a href="#products">SOMA Smart</a><a href="#products">SOMA Ultra</a></div>
+    <div><h4 data-en="Explore">探索</h4><a href="#cards" data-en="Characters">角色</a><a href="#play" data-en="Try it">試玩</a><a href="#science" data-en="Science">腦科學</a></div>
+    <div><h4 data-en="Qianbianguai Studio">關於千變怪</h4><a href="#about" data-en="About us">關於我們</a><a href="#events" data-en="Event records">活動紀錄</a><a href="#team" data-en="Team">成員</a></div>
+    <div><h4 data-en="Social">社群</h4><a href="https://www.instagram.com/qianbrain.office/">Instagram @qianbrain.office</a><p>Threads @qianbrain.office</p></div>
   </div>
-  <div class="bot"><span>© 2026 千變怪工作室</span><span>卡牌圖像與內容皆為團隊原創</span></div>
+  <div class="bot"><span data-en="© 2026 Qianbianguai Studio">© 2026 千變怪工作室</span><span data-en="All card art and content are original work by the team">卡牌圖像與內容皆為團隊原創</span></div>
 </div></footer>
-<button class="totop" id="totop" aria-label="回到頂端">↑</button>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let lang='zh';
+const t=(zh,en)=>lang==='en'?en:zh;
 
-/* 角色 */
+/* 角色：[圖檔, 中文名, 英文名, 中文類別, 英文類別, 中文說明, 英文說明] */
 const C=[
-["dopamine","多巴胺","神經傳導物質","先預測下一位會出幾張牌，猜中就多棄一張。大腦一直在預測獎勵，預測和結果的落差就是學習的訊號。"],
-["glutamate","麩胺酸","神經傳導物質","大腦主要的興奮性物質。打出後指數 +1，而且不計出牌上限。"],
-["gaba","GABA","神經傳導物質","大腦主要的抑制性物質，打出來讓指數往下降。"],
-["cortisol","皮質醇","壓力荷爾蒙","壓力一來，指數 +1。"],
-["serotonin","血清素","神經傳導物質","強迫症的緩解藥，幫別人緩解，你也多棄一張。"],
-["adhd","ADHD","大腦疾病","可以分享給別人，用多巴胺緩解。"],
-["parkinson","帕金森氏症","大腦疾病","打在對手身上，用多巴胺緩解。"],
-["runner","跑者愉悅","生活狀態","擋掉別人指定你的牌。"],
-["caffeine","咖啡因過量","生活狀態","提神過頭，也會付出代價。"],
-["choice","選擇障礙","生活狀態","選項太多，反而什麼都出不了。"],
-["revenge","報復性熬夜","生活狀態","白天被偷走的時間，晚上要討回來。"],
-["social","社交耗竭","生活狀態","電量見底的社交機器。"]];
-const kinds=["全部",...new Set(C.map(c=>c[2]))];
-let kind="全部";
+["dopamine","多巴胺","Dopamine","神經傳導物質","Neurotransmitter","先預測下一位會出幾張牌，猜中就多棄一張。大腦一直在預測獎勵，預測和結果的落差就是學習的訊號。","Predict how many cards the next player will play, and discard one more if you're right. The brain keeps predicting rewards, and the gap between prediction and outcome is its learning signal."],
+["glutamate","麩胺酸","Glutamate","神經傳導物質","Neurotransmitter","大腦主要的興奮性物質。打出後指數 +1，而且不計出牌上限。","The brain's main excitatory chemical. Raises the meter by 1 and doesn't count toward your card limit."],
+["gaba","GABA","GABA","神經傳導物質","Neurotransmitter","大腦主要的抑制性物質，打出來讓指數往下降。","The brain's main inhibitory chemical. Playing it brings the meter down."],
+["cortisol","皮質醇","Cortisol","壓力荷爾蒙","Stress hormone","壓力一來，指數 +1。","Stress hits, and the meter goes up by 1."],
+["serotonin","血清素","Serotonin","神經傳導物質","Neurotransmitter","強迫症的緩解藥，幫別人緩解，你也多棄一張。","The remedy for OCD. Help someone else recover and you discard one more card too."],
+["adhd","ADHD","ADHD","大腦疾病","Brain disorder","可以分享給別人，用多巴胺緩解。","Can be passed to another player, and is relieved with dopamine."],
+["parkinson","帕金森氏症","Parkinson's disease","大腦疾病","Brain disorder","打在對手身上，用多巴胺緩解。","Played on an opponent, and relieved with dopamine."],
+["runner","跑者愉悅","Runner's high","生活狀態","Everyday state","擋掉別人指定你的牌。","Blocks a card someone aims at you."],
+["caffeine","咖啡因過量","Caffeine overload","生活狀態","Everyday state","提神過頭，也會付出代價。","Too much of a boost comes at a price."],
+["choice","選擇障礙","Choice paralysis","生活狀態","Everyday state","選項太多，反而什麼都出不了。","So many options that you can't play anything."],
+["revenge","報復性熬夜","Revenge bedtime procrastination","生活狀態","Everyday state","白天被偷走的時間，晚上要討回來。","Taking back at night the time the day stole from you."],
+["social","社交耗竭","Social exhaustion","生活狀態","Everyday state","電量見底的社交機器。","A social machine with its battery running dry."]];
+const KINDS=[["全部","All"],...[...new Map(C.map(c=>[c[3],c[4]]))]];
+let kind=0;
 const rail=$('rail');
-const drawRail=()=>{rail.innerHTML=C.map((c,i)=>[c,i]).filter(([c])=>kind==="全部"||c[2]===kind).map(([c,i])=>`<button class="card" data-i="${i}"><div class="pic"><img loading="lazy" src="img/${c[0]}.webp" alt="${c[1]}角色"></div><b>${c[1]}</b><span class="kind">${c[2]}</span><span class="more">看介紹</span></button>`).join('');rail.scrollTo({left:0})};
-const drawKinds=()=>{$('kinds').innerHTML=kinds.map(k=>`<button class="chip" aria-pressed="${k===kind}">${k}</button>`).join('')};
-$('kinds').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;kind=b.textContent;drawKinds();drawRail()});
-drawKinds();drawRail();
+const drawRail=()=>{
+  $('kinds').innerHTML=KINDS.map((k,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===kind}">${t(k[0],k[1])}</button>`).join('');
+  rail.innerHTML=C.map((c,i)=>[c,i]).filter(([c])=>kind===0||c[3]===KINDS[kind][0]).map(([c,i])=>`<button class="card" data-i="${i}"><div class="pic"><img loading="lazy" src="img/${c[0]}.webp" alt=""></div><b>${t(c[1],c[2])}</b><span class="kind">${t(c[3],c[4])}</span><span class="more">${t('看介紹','Read more')}</span></button>`).join('')};
+$('kinds').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;kind=+b.dataset.i;drawRail();rail.scrollTo({left:0})});
 const step=d=>rail.scrollBy({left:d*rail.clientWidth*0.8,behavior:still?'auto':'smooth'});
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 const dlg=$('dlg');
-rail.addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;const c=C[+b.dataset.i];$('dImg').src=`img/${c[0]}.webp`;$('dImg').alt=c[1]+'角色';$('dName').textContent=c[1];$('dKind').textContent=c[2];$('dTxt').textContent=c[3];try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}});
+rail.addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;const c=C[+b.dataset.i];$('dImg').src=`img/${c[0]}.webp`;$('dName').textContent=t(c[1],c[2]);$('dKind').textContent=t(c[3],c[4]);$('dTxt').textContent=t(c[5],c[6]);try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}});
 $('x').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
@@ -362,73 +389,92 @@ if(!still&&matchMedia('(pointer:fine)').matches){
 }
 
 /* 興奮指數試玩 */
-const P=[["glutamate","麩胺酸",1,true],["cortisol","皮質醇",1,false],["gaba","GABA",-1,false]];
-const S={v:5,hand:6,played:0,names:[],phase:null,over:false};
-const phaseOf=v=>v<=3?{n:"低迷期",r:"這回合最多出 1 張",max:1}:v<=7?{n:"平穩期",r:"這回合最多出 2 張，而且不同名",max:2}:v<=10?{n:"亢奮期",r:"同色牌不限張數，一口氣衝",max:99}:{n:"燒毀邊緣",r:"回合結束前要降回 10 以下",max:0};
-const log=(t,c='')=>{const l=$('log');l.textContent=t;l.className='log '+c};
-$('plays').innerHTML=P.map((p,i)=>`<button class="play" data-i="${i}"><img src="img/${p[0]}.webp" alt=""><b>${p[1]}</b><small>指數 ${p[2]>0?'+1':'−1'}${p[3]?'・不計上限':''}</small></button>`).join('');
-const counted=()=>S.names.filter(n=>n!=="麩胺酸").length;
-const can=p=>{if(S.over||S.hand<=0)return false;if(p[3])return true;const ph=S.phase;if(counted()>=ph.max)return false;if(ph.max===2&&S.names.includes(p[1]))return false;return true};
+const P=[["glutamate","麩胺酸","Glutamate",1,true],["cortisol","皮質醇","Cortisol",1,false],["gaba","GABA","GABA",-1,false]];
+const S={v:5,hand:6,played:0,names:[],phase:null,over:false,msg:['開局：指數 5，手牌 6 張。先出一張牌試試看。','Start: meter at 5, 6 cards in hand. Try playing a card.'],cls:''};
+const phaseOf=v=>v<=3?{n:["低迷期","Low"],r:["這回合最多出 1 張","Play at most 1 card this turn"],max:1}:v<=7?{n:["平穩期","Steady"],r:["這回合最多出 2 張，而且不同名","Play up to 2 cards, with different names"],max:2}:v<=10?{n:["亢奮期","Hyped"],r:["同色牌不限張數，一口氣衝","Play any number of same-color cards"],max:99}:{n:["燒毀邊緣","On the edge"],r:["回合結束前要降回 10 以下","Get back to 10 or below before your turn ends"],max:0};
+const log=(zh,en,c='')=>{S.msg=[zh,en];S.cls=c;showLog()};
+const showLog=()=>{const l=$('log');l.textContent=t(...S.msg);l.className='log '+S.cls};
+const drawPlays=()=>{$('plays').innerHTML=P.map((p,i)=>`<button class="play" data-i="${i}"><img src="img/${p[0]}.webp" alt=""><b>${t(p[1],p[2])}</b><small>${t('指數','Meter')} ${p[3]>0?'+1':'−1'}${p[4]?t('・不計上限',' · no limit'):''}</small></button>`).join('')};
+const counted=()=>S.names.filter(n=>n!=="glutamate").length;
+const can=p=>{if(S.over||S.hand<=0)return false;if(p[4])return true;const ph=S.phase;if(counted()>=ph.max)return false;if(ph.max===2&&S.names.includes(p[0]))return false;return true};
 const draw=()=>{
   const ph=phaseOf(S.v);
   $('v').textContent=S.v;$('v').style.color=S.v>10?'var(--red)':'';
-  $('phName').textContent=ph.n;$('phRule').textContent=S.played?`本回合以「${S.phase.n}」計算：${S.phase.r}`:ph.r;
+  $('phName').textContent=t(...ph.n);$('phRule').textContent=S.played?t(`本回合以「${S.phase.n[0]}」計算：${S.phase.r[0]}`,`This turn counts as ${S.phase.n[1]}: ${S.phase.r[1]}`):t(...ph.r);
   $('bar').innerHTML=Array.from({length:13},(_,i)=>`<i class="${i<=S.v?(i<=3?'lo':i<=7?'mid':i<=10?'hi':'ov'):''}${i===Math.min(S.v,12)?' cur':''}">${i===12?'12+':i}</i>`).join('');
   $('hand').textContent=S.hand;$('played').textContent=S.played;
-  const left=Math.max(0,S.phase.max-counted());$('left').textContent=S.phase.max>=99?'不限':left;
+  const left=Math.max(0,S.phase.max-counted());$('left').textContent=S.phase.max>=99?t('不限','Any'):left;
   document.querySelectorAll('.play').forEach(b=>b.disabled=!can(P[+b.dataset.i]));
-  $('end').disabled=S.over;$('rest').disabled=S.over||S.played>0;
+  $('end').disabled=S.over;$('rest').disabled=S.over||S.played>0;showLog();
 };
 const startTurn=()=>{S.played=0;S.names=[];S.phase=phaseOf(S.v)};
 $('plays').addEventListener('click',e=>{const b=e.target.closest('.play');if(!b||b.disabled)return;const p=P[+b.dataset.i];
-  S.v=Math.max(0,S.v+p[2]);S.hand--;S.played++;S.names.push(p[1]);
-  if(S.hand===0){S.over=true;log(`打出最後一張${p[1]}，手牌出完，你贏了！就算指數超過 10 也算贏。`,'win')}
-  else log(`打出${p[1]}，指數變成 ${S.v}。${p[3]?'麩胺酸不計出牌上限。':''}${S.v>10?'已經超過 10 了，小心燒毀。':''}`);
+  S.v=Math.max(0,S.v+p[3]);S.hand--;S.played++;S.names.push(p[0]);
+  if(S.hand===0){S.over=true;log(`打出最後一張${p[1]}，手牌出完，你贏了！就算指數超過 10 也算贏。`,`You played your last card, ${p[2]}. Empty hand, you win! It counts even if the meter is above 10.`,'win')}
+  else log(`打出${p[1]}，指數變成 ${S.v}。${p[4]?'麩胺酸不計出牌上限。':''}${S.v>10?'已經超過 10 了，小心燒毀。':''}`,`You played ${p[2]}. The meter is now ${S.v}.${p[4]?' Glutamate doesn\'t count toward your limit.':''}${S.v>10?' You\'re above 10, watch out for burnout.':''}`);
   draw()});
 $('end').onclick=()=>{
-  if(S.v>10){const n=Math.max(2,S.played*2);S.hand+=n;S.v=5;log(`燒毀！回合結束時指數超過 10，抽「出牌數 ${S.played} × 2」＝ ${n} 張，指數重設為 5。`,'burn');const bd=$('board');bd.classList.remove('shake');void bd.offsetWidth;bd.classList.add('shake')}
-  else log(`回合結束，指數停在 ${S.v}。下一回合是${phaseOf(S.v).n}。`);
+  if(S.v>10){const n=Math.max(2,S.played*2);S.hand+=n;S.v=5;log(`燒毀！回合結束時指數超過 10，抽「出牌數 ${S.played} × 2」＝ ${n} 張，指數重設為 5。`,`Burnout! The meter was above 10 at the end of your turn. Draw ${S.played} cards played × 2 = ${n} cards, and the meter resets to 5.`,'burn');const bd=$('board');bd.classList.remove('shake');void bd.offsetWidth;bd.classList.add('shake')}
+  else{const nx=phaseOf(S.v);log(`回合結束，指數停在 ${S.v}。下一回合是${nx.n[0]}。`,`Turn over. The meter stays at ${S.v}, so the next turn is ${nx.n[1]}.`)}
   startTurn();draw()};
-$('rest').onclick=()=>{S.hand++;S.v=Math.max(0,S.v-1);startTurn();log(`休息：抽 1 張，指數 −1 變成 ${S.v}。大腦需要冷卻，牌局也是。`);draw()};
-$('reset').onclick=()=>{Object.assign(S,{v:5,hand:6,over:false});startTurn();log('重新開局：指數 5，手牌 6 張。');draw()};
-startTurn();draw();
+$('rest').onclick=()=>{S.hand++;S.v=Math.max(0,S.v-1);startTurn();log(`休息：抽 1 張，指數 −1 變成 ${S.v}。大腦需要冷卻，牌局也是。`,`Rest: draw 1 card and the meter drops to ${S.v}. Brains need to cool down, and so do card games.`);draw()};
+$('reset').onclick=()=>{Object.assign(S,{v:5,hand:6,over:false});startTurn();log('重新開局：指數 5，手牌 6 張。','New game: meter at 5, 6 cards in hand.');draw()};
 
-/* 做過的事 */
+/* 活動紀錄：[日期, 照片, 中文標題, 英文標題, 中文說明, 英文說明, 標籤中, 標籤英, 數字列] */
+const R=[
+["2026-12-17","events/kainan-2026-12.webp","開南大學創業個案競賽","Kainan University Entrepreneurship Case Competition","以 SOMA 腦科學派對卡牌遊戲參賽，進入決賽並拿下第三名。","We entered with SOMA, our brain science party card game, made the final round and placed third.","第三名","3rd place",[]],
+["2026-03-15","events/lecture-2026-03.webp","清華大學 114-2 學期共學圈圈：何應瑞教授講座","NTHU Co-learning Circle (spring 2026): talk by Prof. Ho Ying-Jui","獲清華大學 114-2 學期「共學圈圈」計畫補助，邀請中山醫學大學何應瑞教授主講神經科學與心理健康講座「躁動年代不安的靈魂：腦神經、心理與精神疾病」。","Funded by NTHU's Co-learning Circle program for the spring 2026 semester, we invited Prof. Ho Ying-Jui of Chung Shan Medical University to give a talk on neuroscience and mental health, \"Restless souls in a restless age: the brain, the mind and mental illness.\"","計畫補助","Grant funded",[["47","人參與","attendees"]]]];
+const drawRecs=()=>{$('recs').innerHTML=R.map(r=>`<article class="rec"><figure><img loading="lazy" src="img/${r[1]}" alt="${esc(t(r[2],r[3]))}"></figure><div class="tx"><time datetime="${r[0]}">${r[0].replace(/-/g,'.')}</time><span class="badge">${t(r[6],r[7])}</span><h3>${t(r[2],r[3])}</h3><p>${esc(t(r[4],r[5]))}</p>${r[8].length?`<div class="kv">${r[8].map(k=>`<div><b>${k[0]}</b><span>${t(k[1],k[2])}</span></div>`).join('')}</div>`:''}</div></article>`).join('')};
+
+/* 作品與試玩：[大數字, 單位中, 單位英, 標題中, 標題英, 說明中, 說明英] */
 const W=[
-["50","份問卷","SOMA 腦科學科普派對卡牌遊戲","開發腦科學派對卡牌遊戲，並發放學生問卷回收意見。"],
-["47","人參與","腦科學講座","邀請何應瑞主講神經科學與心理健康講座「躁動年代不安的靈魂：腦神經、心理與精神疾病」。"],
-["2","次試玩","Engram 第四版","與清大生科系焦傳金教授一起試玩。"],
-["20","人參與","《腦神經風暴》網頁版","開發桌遊遊玩時需要的配套網頁，舉辦 5 次試玩，約 20 人參與。"],
-["1","項補助","清華大學「共學圈圈」計畫","2026 年獲得計畫補助。"]];
-$('tl').innerHTML=W.map(w=>`<div class="ev"><span class="y">${w[0]}<small>${w[1]}</small></span><h4>${w[2]}</h4><p>${w[3]}</p></div>`).join('');
+["50","份問卷","surveys","SOMA 腦科學科普派對卡牌遊戲","SOMA brain science party card game","開發腦科學派對卡牌遊戲，並發放學生問卷回收意見。","We built a brain science party card game and collected feedback from students."],
+["2","次試玩","playtests","Engram 第四版","Engram, version 4","與清大生科系焦傳金教授一起試玩。","Playtested with Prof. Chuan-Chin Chiao of NTHU Life Science."],
+["20","人參與","players","《腦神經風暴》網頁版","Brain Storm, web edition","開發桌遊遊玩時需要的配套網頁，舉辦 5 次試玩，約 20 人參與。","A companion web app for a brain science board game, tested in 5 sessions with about 20 players."]];
+const drawWorks=()=>{$('tl').innerHTML=W.map(w=>`<div class="ev"><span class="y">${w[0]}<small>${t(w[1],w[2])}</small></span><h4>${t(w[3],w[4])}</h4><p>${t(w[5],w[6])}</p></div>`).join('')};
 
-/* 成員：photo 是 img/ 底下的路徑，換照片時把檔案放進 img/team/ 再改這裡 */
+/* 成員：photo 是 img/ 底下的路徑；duty 用下面 DUTY 的中文名稱 */
+const DUTY={"企劃負責人":"Project lead","聯絡窗口":"Main contact","遊戲機制設計":"Game mechanics","醫學內容與審閱":"Medical content & review","試玩與驗證":"Playtesting","財務／印刷與募資":"Finance, printing & crowdfunding","美術":"Art","教案與教學設計":"Lesson design","社群經營":"Social media","商業分析":"Business analysis","市場調查":"Market research","企劃書撰寫":"Proposal writing","網頁製作":"Web development","遊戲模擬":"Game simulation","宣傳影片製作":"Promo videos","資安":"Cybersecurity","商標與授權":"Trademarks & licensing"};
 const T=[
-{nick:"",name:"焦傳金",role:"指導老師",dept:"國立清華大學 生命科學系 教授",photo:"studio.webp",duty:[],exp:null},
-{nick:"Peter",name:"楊承鑫",role:"組長・共同創辦人",dept:"國立清華大學 清華學院學士班 二年級",photo:"team/peter.webp",
+{nick:"",name:"焦傳金",en:"Chuan-Chin Chiao",role:["指導老師","Advisor"],dept:["國立清華大學 生命科學系 教授","Professor, Department of Life Science, National Tsing Hua University"],photo:"team/chiao.webp",duty:[],exp:null},
+{nick:"Peter",name:"楊承鑫",role:["組長・共同創辦人","Team lead & co-founder"],dept:["國立清華大學 清華學院學士班 二年級","Sophomore, Tsing Hua College, National Tsing Hua University"],photo:"team/peter.webp",
  duty:["企劃負責人","聯絡窗口","遊戲機制設計","醫學內容與審閱","試玩與驗證","財務／印刷與募資"],
- exp:[["腦科學競賽","2025 亞洲青少年腦科學大賽亞軍（亞洲資優教育協會主辦）"],
- ["腦科學研究","台大心理系曾祥非教授實驗室專題生（2026 起），以 PsychoPy 建置 P300 隱藏資訊測驗（ERP-CIT）實驗，並以 MATLAB（EEGLAB）完成腦波前處理與特徵分析"],
- ["腦機介面","清大獨立研究（2025–2026），建立即時 EEG 睡眠階段分類流程，設計在淺眠時喚醒的智慧鬧鐘"],
- ["實驗設計","高中起投入腦波研究，獨立完成「聽音樂對學習成效之成效」研究，以額葉 theta 與頂葉 alpha 腦波衡量專注度與放鬆度"],
- ["跨領域基礎","修習普通心理學、人類神經影像學、計算神經科學導論、生命科學導論、腦機介面、神經心理學、計算機程式設計"]]},
-{nick:"Swan",name:"",role:"共同創辦人",dept:"",photo:"studio.webp",duty:["遊戲機制設計","美術","醫學內容與審閱","教案與教學設計","試玩與驗證","社群經營"],exp:[]},
-{nick:"",name:"凃智中",role:"成員",dept:"",photo:"studio.webp",duty:["商業分析","市場調查","企劃書撰寫","教案與教學設計"],exp:[]},
-{nick:"David",name:"",role:"成員",dept:"",photo:"studio.webp",duty:["網頁製作","遊戲模擬","宣傳影片製作"],exp:[]},
-{nick:"蠹魚",name:"",role:"成員",dept:"",photo:"studio.webp",duty:["網頁製作","資安","商標與授權"],exp:[]}];
-const D=["全部",...new Set(T.flatMap(t=>t.duty))];
-let duty="全部";
+ exp:[["腦科學競賽","Brain science competition","2025 亞洲青少年腦科學大賽亞軍（亞洲資優教育協會主辦）","Runner-up, 2025 Asian Youth Brain Science Competition"],
+ ["腦科學研究","Brain science research","台大心理系曾祥非教授實驗室專題生（2026 起），以 PsychoPy 建置 P300 隱藏資訊測驗（ERP-CIT）實驗，並以 MATLAB（EEGLAB）完成腦波前處理與特徵分析","Undergraduate researcher in Prof. Tseng's lab, Department of Psychology, National Taiwan University (2026–). Built a P300 concealed information test (ERP-CIT) in PsychoPy and did EEG preprocessing and feature analysis in MATLAB (EEGLAB)"],
+ ["腦機介面","Brain-computer interfaces","清大獨立研究（2025–2026），建立即時 EEG 睡眠階段分類流程，設計在淺眠時喚醒的智慧鬧鐘","NTHU independent study (2025–2026): a real-time EEG sleep-stage classifier and a smart alarm that wakes you during light sleep"],
+ ["實驗設計","Experimental design","高中起投入腦波研究，獨立完成「聽音樂對學習成效之成效」研究，以額葉 theta 與頂葉 alpha 腦波衡量專注度與放鬆度","EEG research since high school, including an independent study on how listening to music affects learning, using frontal theta and parietal alpha to measure focus and relaxation"],
+ ["跨領域基礎","Interdisciplinary coursework","修習普通心理學、人類神經影像學、計算神經科學導論、生命科學導論、腦機介面、神經心理學、計算機程式設計","General Psychology, Human Neuroimaging, Introduction to Computational Neuroscience, Introduction to Life Science, Brain-Computer Interfaces, Neuropsychology, Computer Programming"]]},
+{nick:"Swan",name:"孫婉恩",role:["共同創辦人","Co-founder"],dept:["",""],photo:"studio.webp",duty:["遊戲機制設計","美術","醫學內容與審閱","教案與教學設計","試玩與驗證","社群經營"],exp:[]},
+{nick:"",name:"凃智中",role:["成員","Member"],dept:["",""],photo:"studio.webp",duty:["商業分析","市場調查","企劃書撰寫","教案與教學設計"],exp:[]},
+{nick:"David",name:"陳勇叡",role:["成員","Member"],dept:["",""],photo:"studio.webp",duty:["網頁製作","遊戲模擬","宣傳影片製作"],exp:[]},
+{nick:"蠹魚",name:"杜宇翔",role:["成員","Member"],dept:["",""],photo:"studio.webp",duty:["網頁製作","資安","商標與授權"],exp:[]}];
+const D=["",...new Set(T.flatMap(m=>m.duty))];
+let duty="";
 const drawLab=()=>{
-  $('duties').innerHTML=D.map(d=>`<button class="chip" aria-pressed="${d===duty}">${esc(d)}</button>`).join('');
-  $('lab').innerHTML=T.map(t=>{const main=t.name||t.nick,sub=t.name&&t.nick?t.nick:'',has=duty==="全部"||t.duty.includes(duty);
-    return `<article class="mem${duty==="全部"?'':has?' hit':' dim'}">
-    <div class="ph0">${t.photo?`<img src="img/${esc(t.photo)}" alt="${esc(main)}的照片">`:`<span class="ini">${esc([...main][0])}</span>`}${t.role.includes('組長')?'<span class="lead">組長</span>':t.role==='指導老師'?'<span class="lead">指導老師</span>':''}</div>
+  $('duties').innerHTML=D.map(d=>`<button class="chip" data-d="${esc(d)}" aria-pressed="${d===duty}">${d?esc(t(d,DUTY[d]||d)):t('全部','All')}</button>`).join('');
+  $('lab').innerHTML=T.map(m=>{
+    const main=lang==='en'?(m.en||m.nick||m.name):(m.name||m.nick),sub=lang==='en'?(m.en?m.name:(m.nick&&m.name?m.name:'')):(m.name&&m.nick?m.nick:''),has=!duty||m.duty.includes(duty);
+    const badge=m.role[0].includes('組長')?t('組長','Lead'):m.role[0]==='指導老師'?t('指導老師','Advisor'):'';
+    return `<article class="mem${!duty?'':has?' hit':' dim'}">
+    <div class="ph0"><img src="img/${esc(m.photo)}" alt="${esc(main)}">${badge?`<span class="lead">${badge}</span>`:''}</div>
     <div class="bd"><h3>${esc(main)}${sub?`<small>${esc(sub)}</small>`:''}</h3>
-    <p class="role">${esc(t.role)}${t.dept?'<br>'+esc(t.dept):''}</p>
-    <div class="duty">${t.duty.map(d=>`<span class="${d===duty?'on':''}">${esc(d)}</span>`).join('')}</div>
-    ${t.exp?`<details><summary>相關經歷</summary>${t.exp.length?`<ul>${t.exp.map(x=>`<li><b>${esc(x[0])}</b>${esc(x[1])}</li>`).join('')}</ul>`:'<p class="empty">經歷整理中。</p>'}</details>`:''}</div></article>`}).join('')};
-$('duties').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;duty=b.textContent;drawLab()});
-drawLab();
+    <p class="role">${esc(t(...m.role))}${m.dept[0]?'<br>'+esc(t(...m.dept)):''}</p>
+    <div class="duty">${m.duty.map(d=>`<span class="${d===duty?'on':''}">${esc(t(d,DUTY[d]||d))}</span>`).join('')}</div>
+    ${m.exp?`<details><summary>${t('相關經歷','Experience')}</summary>${m.exp.length?`<ul>${m.exp.map(x=>`<li><b>${esc(t(x[0],x[1]))}</b>${esc(t(x[2],x[3]))}</li>`).join('')}</ul>`:`<p class="empty">${t('經歷整理中。','Coming soon.')}</p>`}</details>`:''}</div></article>`}).join('')};
+$('duties').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;duty=b.dataset.d;drawLab()});
+
+/* 語言切換 */
+const I=[...document.querySelectorAll('[data-en]')];I.forEach(e=>e.dataset.zh=e.innerHTML);
+const setLang=l=>{lang=l;document.documentElement.lang=l==='en'?'en':'zh-Hant';
+  I.forEach(e=>e.innerHTML=l==='en'?e.dataset.en:e.dataset.zh);
+  document.querySelectorAll('[data-lang-toggle]').forEach(b=>b.textContent=l==='en'?(b.classList.contains('lang')?'中':'中文'):(b.classList.contains('lang')?'EN':'English'));
+  document.title=t('千變怪工作室官網','Qianbianguai Studio');
+  drawRail();drawPlays();drawRecs();drawWorks();drawLab();draw();
+  try{localStorage.setItem('lang',l)}catch(_){}};
+document.querySelectorAll('[data-lang-toggle]').forEach(b=>b.onclick=()=>setLang(lang==='en'?'zh':'en'));
+let saved=null;try{saved=localStorage.getItem('lang')}catch(_){}
+startTurn();
+setLang(saved||(/^zh/i.test(navigator.language||'zh')?'zh':'en'));
 
 /* 導覽 */
 const nav=$('nav'),top=$('totop');
@@ -439,7 +485,7 @@ $('menu').onclick=()=>{const o=$('drop').classList.toggle('open');$('menu').setA
 $('drop').addEventListener('click',e=>{if(e.target.tagName==='A'){$('drop').classList.remove('open');$('menu').setAttribute('aria-expanded','false')}});
 const links=[...document.querySelectorAll('.links a')];
 const spy=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['products','cards','play','science','about','team'].forEach(id=>spy.observe($(id)));
+['products','cards','play','science','about','events','team'].forEach(id=>spy.observe($(id)));
 }
 </script>
 </body>
