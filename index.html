@@ -3,7 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>千變怪工作室官網</title>
+<title>千變怪工作室官網｜清大腦科學桌遊團隊 Qian Brain</title>
+<meta name="description" content="千變怪工作室（Qian Brain）是國立清華大學（清大）的學生團隊，想讓腦科學變得更有趣。我們開發腦科學派對卡牌遊戲 SOMA，舉辦腦科學講座與試玩活動。">
+<link rel="canonical" href="https://yc98368-arch.github.io/qianbianguai-studio/">
+<link rel="alternate" hreflang="zh-Hant" href="https://yc98368-arch.github.io/qianbianguai-studio/">
+<link rel="alternate" hreflang="en" href="https://yc98368-arch.github.io/qianbianguai-studio/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yc98368-arch.github.io/qianbianguai-studio/">
+<meta property="og:title" content="千變怪工作室｜清大腦科學桌遊團隊 Qian Brain">
+<meta property="og:description" content="國立清華大學學生團隊，開發腦科學派對卡牌遊戲 SOMA。">
+<meta property="og:image" content="https://yc98368-arch.github.io/qianbianguai-studio/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/studio.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"千變怪工作室","alternateName":["清大千變怪工作室","Qian Brain","Qianbianguai Studio","千變怪"],"url":"https://yc98368-arch.github.io/qianbianguai-studio/","logo":"https://yc98368-arch.github.io/qianbianguai-studio/img/studio.webp","foundingDate":"2026-01","description":"國立清華大學學生團隊，開發腦科學派對卡牌遊戲 SOMA。","parentOrganization":{"@type":"CollegeOrUniversity","name":"國立清華大學","alternateName":"National Tsing Hua University"},"sameAs":["https://www.instagram.com/qianbrain.office/"]}</script>
+
 <meta name="claude:search" content="千變怪工作室（Qianbianguai Studio）的中英雙語官方網站，介紹腦科學派對卡牌遊戲 SOMA、研發中的智慧主機、可篩選的角色卡牌、可以親手操作的興奮指數試玩、活動紀錄、作品與成員介紹，可切換中文與英文。黑白大字、滿版大圖的運動品牌風格版面，成員區像研究室的成員頁，有照片、經歷與負責內容。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -375,7 +388,7 @@ nav .right{display:flex;gap:8px;align-items:center}
     <div><h4 data-en="Qianbianguai Studio">關於千變怪</h4><a href="#about" data-en="About us">關於我們</a><a href="#events" data-en="Event records">活動紀錄</a><a href="#team" data-en="Team">成員</a></div>
     <div><h4 data-en="Social">社群</h4><a href="https://www.instagram.com/qianbrain.office/">Instagram @qianbrain.office</a><p>Threads @qianbrain.office</p></div>
   </div>
-  <div class="bot"><span data-en="© 2026 Qianbianguai Studio">© 2026 千變怪工作室</span><span data-en="All card art and content are original work by the team">卡牌圖像與內容皆為團隊原創</span></div>
+  <div class="bot"><span data-en="© 2026 Qianbianguai Studio (Qian Brain), National Tsing Hua University">© 2026 千變怪工作室 Qian Brain・國立清華大學</span><span data-en="All card art and content are original work by the team">卡牌圖像與內容皆為團隊原創</span></div>
 </div></footer>
 <button class="totop" id="totop" aria-label="Back to top">↑</button>
 <div class="flash" id="flash"></div>
@@ -589,13 +602,14 @@ const I=[...document.querySelectorAll('[data-en]')];I.forEach(e=>e.dataset.zh=e.
 const setLang=l=>{lang=l;document.documentElement.lang=l==='en'?'en':'zh-Hant';
   I.forEach(e=>e.innerHTML=l==='en'?e.dataset.en:e.dataset.zh);
   document.querySelectorAll('[data-lang-toggle]').forEach(b=>b.textContent=l==='en'?(b.classList.contains('lang')?'中':'中文'):(b.classList.contains('lang')?'EN':'English'));
-  document.title=t('千變怪工作室官網','Qianbianguai Studio');
+  document.title=t('千變怪工作室官網｜清大腦科學桌遊團隊 Qian Brain','Qianbianguai Studio (Qian Brain) | NTHU brain science game team');
   drawRail();drawPlays();drawRecs();drawWorks();drawLab();draw();drawMarq();tiltOn();
   try{localStorage.setItem('lang',l)}catch(_){}};
 document.querySelectorAll('[data-lang-toggle]').forEach(b=>b.onclick=()=>setLang(lang==='en'?'zh':'en'));
 let saved=null;try{saved=localStorage.getItem('lang')}catch(_){}
 startTurn();
-setLang(saved||(/^zh/i.test(navigator.language||'zh')?'zh':'en'));
+const bot=/bot|crawl|spider|slurp|google|bing|lighthouse/i.test(navigator.userAgent),zhUser=(navigator.languages||[navigator.language||'zh']).some(l=>/^zh/i.test(l));
+setLang(saved||(bot||zhUser?'zh':'en'));
 
 /* 導覽 */
 const nav=$('nav'),top=$('totop');
