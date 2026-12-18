@@ -307,7 +307,7 @@ nav .right{display:flex;gap:8px;align-items:center}
     <div><b>2026.01</b><span data-en="Founded">成立</span></div>
     <div><b>5</b><span data-en="Members">位成員</span></div>
     <div><b>4</b><span data-en="Departments: Tsing Hua College, Industrial Engineering and Engineering Management, Life Science, Computer Science">個科系：清華學院學士班、工業工程與工程管理、生命科學、資訊工程</span></div>
-    <div><b>47</b><span data-en="People at our brain science talk">人參加我們辦的腦科學講座</span></div>
+    <div><b data-en="~50">近 50</b><span data-en="People joined our talk">人參與我們的講座</span></div>
   </div>
 </div></section>
 
@@ -424,8 +424,8 @@ $('reset').onclick=()=>{Object.assign(S,{v:5,hand:6,over:false});startTurn();log
 /* 活動紀錄：[日期, 照片, 中文標題, 英文標題, 中文說明, 英文說明, 標籤中, 標籤英, 數字列] */
 const R=[
 ["2026-12-17","events/kainan-2026-12.webp","開南大學創業個案競賽","Kainan University Entrepreneurship Case Competition","以 SOMA 腦科學派對卡牌遊戲參賽，進入決賽並拿下第三名。","We entered with SOMA, our brain science party card game, made the final round and placed third.","第三名","3rd place",[]],
-["2026-03-15","events/lecture-2026-03.webp","清華大學 114-2 學期共學圈圈：何應瑞教授講座","NTHU Co-learning Circle (spring 2026): talk by Prof. Ho Ying-Jui","獲清華大學 114-2 學期「共學圈圈」計畫補助，邀請中山醫學大學何應瑞教授主講神經科學與心理健康講座「躁動年代不安的靈魂：腦神經、心理與精神疾病」。","Funded by NTHU's Co-learning Circle program for the spring 2026 semester, we invited Prof. Ho Ying-Jui of Chung Shan Medical University to give a talk on neuroscience and mental health, \"Restless souls in a restless age: the brain, the mind and mental illness.\"","計畫補助","Grant funded",[["47","人參與","attendees"]]]];
-const drawRecs=()=>{$('recs').innerHTML=R.map(r=>`<article class="rec${r[1].includes('kainan')?' tall':''}"><figure><img loading="lazy" src="img/${r[1]}" alt="${esc(t(r[2],r[3]))}"></figure><div class="tx"><time datetime="${r[0]}">${r[0].replace(/-/g,'.')}</time><span class="badge">${t(r[6],r[7])}</span><h3>${t(r[2],r[3])}</h3><p>${esc(t(r[4],r[5]))}</p>${r[8].length?`<div class="kv">${r[8].map(k=>`<div><b>${k[0]}</b><span>${t(k[1],k[2])}</span></div>`).join('')}</div>`:''}</div></article>`).join('')};
+["2026-03-15","events/lecture-2026-03.webp","清華大學 114-2 學期共學圈圈：何應瑞教授講座","NTHU Co-learning Circle (spring 2026): talk by Prof. Ho Ying-Jui","獲清華大學 114-2 學期「共學圈圈」計畫補助，邀請中山醫學大學何應瑞教授主講神經科學與心理健康講座「躁動年代不安的靈魂：腦神經、心理與精神疾病」。","Funded by NTHU's Co-learning Circle program for the spring 2026 semester, we invited Prof. Ho Ying-Jui of Chung Shan Medical University to give a talk on neuroscience and mental health, \"Restless souls in a restless age: the brain, the mind and mental illness.\"","計畫補助","Grant funded",[["近 50","人參與","attendees","~50"]]]];
+const drawRecs=()=>{$('recs').innerHTML=R.map(r=>`<article class="rec${r[1].includes('kainan')?' tall':''}"><figure><img loading="lazy" src="img/${r[1]}" alt="${esc(t(r[2],r[3]))}"></figure><div class="tx"><time datetime="${r[0]}">${r[0].replace(/-/g,'.')}</time><span class="badge">${t(r[6],r[7])}</span><h3>${t(r[2],r[3])}</h3><p>${esc(t(r[4],r[5]))}</p>${r[8].length?`<div class="kv">${r[8].map(k=>`<div><b>${t(k[0],k[3]||k[0])}</b><span>${t(k[1],k[2])}</span></div>`).join('')}</div>`:''}</div></article>`).join('')};
 
 /* 作品與試玩：[大數字, 單位中, 單位英, 標題中, 標題英, 說明中, 說明英] */
 const W=[
