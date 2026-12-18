@@ -193,8 +193,8 @@ footer .bot{border-top:1px solid #2a2a2a;padding-block:18px;color:#9e9ea0;displa
 .tile{aspect-ratio:3/4}.tile .art{inset:0 0 42% 0}}
 
 /* ===== 互動升級 ===== */
-#net{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero{cursor:crosshair}
+#net,#zap{position:absolute;inset:0;width:100%;height:100%;display:block}#zap{z-index:4;pointer-events:none}
+.hero{cursor:none}@media(pointer:coarse){.hero{cursor:auto}}
 .hero .hint{position:absolute;right:max(3vw,16px);bottom:20px;z-index:3;color:#fff;font-size:13px;opacity:.85}
 .head h1 .zh{font-family:"Noto Sans TC",sans-serif}
 .hot{background:linear-gradient(90deg,#e5402b,#ff8a00,#FFE36E,#ff8a00,#e5402b);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:heat 3.5s linear infinite}
@@ -260,6 +260,7 @@ nav .right{display:flex;gap:8px;align-items:center}
 
 <div class="hero" id="hero" aria-label="SOMA">
   <canvas id="net" aria-hidden="true"></canvas>
+  <canvas id="zap" aria-hidden="true"></canvas>
   <div class="big" data-d="6">SOMA</div>
   <div class="chars">
     <img src="img/cortisol.webp" alt="" data-d="14">
@@ -267,7 +268,7 @@ nav .right{display:flex;gap:8px;align-items:center}
     <img src="img/glutamate.webp" alt="" data-d="18">
   </div>
   <span class="tag" data-en="Original characters by Qianbianguai Studio">千變怪工作室原創角色</span>
-  <span class="hint" data-en="Click to fire neurons">點一下讓神經元放電</span>
+  <span class="hint" data-en="Move to strike, click to fire">移動滑鼠放出閃電，點一下引爆連鎖</span>
 </div>
 <div class="head">
   <small data-en="A party card game about the brain">一款關於大腦的派對卡牌遊戲</small>
@@ -521,8 +522,8 @@ const MQ=[["多巴胺","Dopamine"],["別讓大腦燒毀","Don't let your brain b
 function drawMarq(){const one=MQ.map(m=>`<span>${t(m[0],m[1])}</span><i></i>`).join('');$('marq').innerHTML=one+one}
 /* 主視覺神經網路 */
 (()=>{
-  const cv=$('net'),cx=cv.getContext('2d');let W=0,H=0,N=[],E=[],run=false,mx=-999,my=-999,raf=0,last=0;
-  const make=()=>{const r=hero.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  const cv=$('net'),cx=cv.getContext('2d'),zv=$('zap'),zx=zv.getContext('2d');let W=0,H=0,N=[],E=[],run=false,mx=-999,my=-999,raf=0,last=0,zap=0;
+  const make=()=>{const r=hero.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);zv.width=W*d;zv.height=H*d;zx.setTransform(d,0,0,d,0,0);
     const n=Math.round(Math.min(90,Math.max(28,W*H/9000)));N=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,e:0,ref:0}));link()};
   const link=()=>{E=[];const L=Math.max(110,Math.min(170,W/8));for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const dx=N[i].x-N[j].x,dy=N[i].y-N[j].y,dd=Math.hypot(dx,dy);if(dd<L)E.push([i,j,dd/L])}};
   const fire=(i,depth)=>{const n=N[i];if(n.ref>0)return;n.e=1;n.ref=40;if(depth>6)return;
@@ -536,6 +537,18 @@ function drawMarq(){const one=MQ.map(m=>`<span>${t(m[0],m[1])}</span><i></i>`).j
     if(ts%600<32)link();
     E.forEach(([a,b])=>{const A=N[a],B=N[b],dd=Math.hypot(A.x-B.x,A.y-B.y)/170;if(dd>1)return;const e=Math.max(A.e,B.e);
       cx.strokeStyle=e>.08?`rgba(255,227,110,${.25+e*.7})`:`rgba(255,255,255,${.16*(1-dd)})`;cx.lineWidth=e>.08?1+e*2:1;cx.beginPath();cx.moveTo(A.x,A.y);cx.lineTo(B.x,B.y);cx.stroke()});
+    zx.clearRect(0,0,W,H);
+    if(mx>-900){
+      const near=N.map((n,i)=>[Math.hypot(n.x-mx,n.y-my),i]).filter(d=>d[0]<240).sort((p,q)=>p[0]-q[0]).slice(0,3);
+      near.forEach(([d,i],k)=>{const n=N[i];n.e=Math.max(n.e,.85-k*.15);
+        const seg=Math.max(4,Math.round(d/18)),px=-(n.y-my)/(d||1),py=(n.x-mx)/(d||1);
+        const path=()=>{zx.beginPath();zx.moveTo(mx,my);for(let j=1;j<seg;j++){const f=j/seg,o=(Math.random()-.5)*Math.min(26,d*.22);zx.lineTo(mx+(n.x-mx)*f+px*o,my+(n.y-my)*f+py*o)}zx.lineTo(n.x,n.y);zx.stroke()};
+        zx.lineCap='round';zx.lineJoin='round';
+        zx.shadowColor='rgba(255,227,110,.9)';zx.shadowBlur=14;zx.strokeStyle='rgba(255,227,110,.55)';zx.lineWidth=9-k*2;path();zx.shadowBlur=0;
+        zx.strokeStyle='#fff';zx.lineWidth=2.6-k*.5;path()});
+      if(near.length&&ts-zap>260){zap=ts;fire(near[0][1],2)}
+      const g=zx.createRadialGradient(mx,my,0,mx,my,26);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.3,'rgba(255,227,110,.6)');g.addColorStop(1,'rgba(255,227,110,0)');zx.fillStyle=g;zx.beginPath();zx.arc(mx,my,26,0,7);zx.fill();
+    }
     N.forEach(n=>{cx.fillStyle=n.e>.08?`rgba(255,227,110,${.5+n.e/2})`:'rgba(255,255,255,.55)';cx.beginPath();cx.arc(n.x,n.y,2+n.e*4,0,7);cx.fill();
       if(n.e>.3){cx.fillStyle=`rgba(255,227,110,${n.e*.25})`;cx.beginPath();cx.arc(n.x,n.y,6+n.e*14,0,7);cx.fill()}});
   };
@@ -549,6 +562,7 @@ function drawMarq(){const one=MQ.map(m=>`<span>${t(m[0],m[1])}</span><i></i>`).j
   document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
   hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
   hero.addEventListener('pointerleave',()=>{mx=my=-999});
+  hero.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')setTimeout(()=>{mx=my=-999},500)});
   hero.addEventListener('click',e=>{const r=hero.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let bi=0,bd=1e9;N.forEach((n,i)=>{const d=Math.hypot(n.x-x,n.y-y);if(d<bd){bd=d;bi=i}});N.forEach(n=>n.ref=0);fire(bi,-3);if(still)setTimeout(once,400)});
 })();
 /* 3D 傾斜與光澤 */
